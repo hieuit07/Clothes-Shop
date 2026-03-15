@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <div th:fragment="footer">
+	 <footer class="footer">
+	    <div class="container">
+	        <div class="row">
+	            <div class="col-lg-3">
+	                <div class="footer__about">
+	                    <div class="footer__logo">
+	                        <a th:href="@{/}">
+	                            <img th:src="@{/customer/assets/img/logoHieu.jpg}" alt="Footer Logo">
+	                        </a>
+	                    </div>
+	                    <p>
+	                        The customer is at the heart of our unique business model, which includes design.
+	                    </p>
+	                    <a href="#">
+	                        <img th:src="@{/customer/assets/img/payment.png}" alt="Payment">
+	                    </a>
+	                </div>
+	            </div>
+	
+	            <div class="col-lg-2 offset-lg-1">
+	                <div class="footer__widget">
+	                    <h6>Shopping</h6>
+	                    <ul>
+	                        <li><a th:href="@{/shop}">Clothing Store</a></li>
+	                        <li><a th:href="@{/shop?type=shoes}">Trending Shoes</a></li>
+	                        <li><a th:href="@{/shop?type=accessories}">Accessories</a></li>
+	                        <li><a th:href="@{/shop?type=sale}">Sale</a></li>
+	                    </ul>
+	                </div>
+	            </div>
+	
+	            <div class="col-lg-2">
+	                <div class="footer__widget">
+	                    <h6>Shopping</h6>
+	                    <ul>
+	                        <li><a th:href="@{/contact}">Contact Us</a></li>
+	                        <li><a th:href="@{/payment-methods}">Payment Methods</a></li>
+	                        <li><a th:href="@{/delivery}">Delivery</a></li>
+	                        <li><a th:href="@{/returns}">Return &amp; Exchanges</a></li>
+	                    </ul>
+	                </div>
+	            </div>
+	
+	            <div class="col-lg-3 offset-lg-1">
+	                <div class="footer__widget">
+	                    <h6>Newsletter</h6>
+	                    <div class="footer__newslatter">
+	                        <p>
+	                            Be the first to know about new arrivals, look books, sales &amp; promos!
+	                        </p>
+	                        <form th:action="@{/subscribe}" method="post">
+	                            <input type="email" name="email" placeholder="Your email" required>
+	                            <button type="submit">
+	                                <span class="icon_mail_alt"></span>
+	                            </button>
+	                        </form>
+	                    </div>
+	                </div>
+	            </div>
+	        </div>
+	
+	        <div class="row">
+	            <div class="col-lg-12 text-center">
+	                <div class="footer__copyright__text">
+	                    <p>
+	                        Copyright
+	                        <span th:text="${#dates.year(#dates.createNow())}">2025</span>
+	                        All rights reserved | This template is made with
+	                        <i class="fa fa-heart-o" aria-hidden="true"></i>
+	                        by <a href="https://colorlib.com" target="_blank">Colorlib</a>
+	                    </p>
+	                </div>
+	            </div>
+	        </div>
+	    </div>
+	</footer>
+      
+  </div>
+</html>

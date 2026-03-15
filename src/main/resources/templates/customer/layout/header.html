@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <div th:fragment="header">
+      <header class="header">
+		    <div class="header__top">
+		        <div class="container">
+		            <div class="row">
+		                <div class="col-lg-6">
+		                    <div class="header__top__left">
+		                        <p>Free shipping, 30-day return or refund guarantee.</p>
+		                    </div>
+		                </div>
+		                <div class="col-lg-6">
+		                    <div class="header__top__right">
+		                        <div class="header__top__links">
+		                            <a th:if="${#authorization.expression('isAuthenticated()') == false}" th:href="@{/login}">Sign in</a>
+		                            
+		                               <div class="infouser" th:if="${#authorization.expression('isAuthenticated()')}">
+										    <div class="user-dropdown">
+										        <a href="javascript:void(0)" class="user-toggle">
+										            <img th:src="@{/UploadFiles/{img}(img=${user.avatar})}" class="user-avatar" style="position: relative;bottom: 6px">
+										            <span th:text="${user.username}">Username</span>
+										            <i class="arrow_carrot-down"></i>
+										        </a>
+										
+										        <ul class="user-menu">
+										            <li>
+										                <a th:href="@{/user/profile}">
+										                    <i class="fa fa-user"></i> Thông tin cá nhân
+										                </a>
+										            </li>
+										            <li>
+										                <a th:href="@{/user/orders}">
+										                    <i class="fa fa-shopping-bag"></i> Lịch sử đơn hàng
+										                </a>
+										            </li>
+										            <li>
+										                <a th:href="@{/user/change-password}">
+										                    <i class="fa fa-key"></i> Đổi mật khẩu
+										                </a>
+										            </li>
+										            <li class="divider"></li>
+										            <li>
+										                <a href="#" onclick="document.getElementById('logoutForm').submit()">
+										                    <i class="fa fa-sign-out"></i> Đăng xuất
+										                </a>
+										            </li>
+										        </ul>
+										    </div>
+										</div>
+		                                <form id="logoutForm" th:action="@{/logout}" method="post" style="display:none"></form>
+		                        </div>
+		                        <div class="header__top__hover">
+		                            <span>USD <i class="arrow_carrot-down"></i></span>
+		                            <ul>
+		                                <li>USD</li>
+		                                <li>EUR</li>
+		                                <li>USD</li>
+		                            </ul>
+		                        </div>
+		                    </div>
+		                </div>
+		            </div>
+		        </div>
+		    </div>
+
+		    <div class="container">
+		        <div class="row">
+		            <div class="col-lg-3">
+		                <div class="header__logo">
+		                    <a th:href="@{/}">
+		                        <img th:src="@{/customer/assets/img/logoHieu.jpg}" alt="Logo">
+		                    </a>
+		                </div>
+		            </div>
+		
+		            <div class="col-lg-6" style="
+					    display: flex;
+					    align-items: center;
+					    justify-content: center;">
+		                <nav class="header__menu">
+		                    <ul>
+		                        <li class="" th:classappend="${menu == 'home'} ? 'active'">
+		                            <a th:href="@{/home}">Home</a>
+		                        </li>
+		                        <li th:classappend="${menu == 'shop'} ? 'active'">
+		                            <a th:href="@{/shop/products}">Shop</a>
+		                        </li>
+		                        
+		                        <li th:classappend="${menu == 'blog'} ? 'active'">
+		                            <a th:href="@{/blog}">Blog</a>
+		                        </li>
+		                        <li th:classappend="${menu == 'contacts'} ? 'active'">
+		                            <a th:href="@{/contact}">Contacts</a>
+		                        </li>
+		                    </ul>
+		                </nav>
+		            </div>
+		
+		            <div class="col-lg-3 col-md-3" style="
+						    display: flex;
+						    align-items: center;
+						    justify-content: center;">
+		                <div class="header__nav__option" style="display:flex">
+		                    
+		                    <a th:href="${#authorization.expression('isAuthenticated()')} ?
+							            @{/cart/{id}(id=${user.id})} :
+							            @{/cart}">
+		                        <img th:src="@{/customer/assets/img/icon/cart.png}" alt="Wishlist">
+		                    </a>
+		                    <a th:href="${#authorization.expression('isAuthenticated()')} ?
+							            @{/cart/{id}(id=${user.id})} :
+							            @{/cart}">
+							    <img th:src="@{/customer/assets/img/icon/cart.png}" alt="Cart">
+		                        <span id="totalProducts" th:text="${#authorization.expression('isAuthenticated()')} ? ${#lists.size(cart.cartproducts)} : ${totalProducts} "></span>
+							</a>
+		          <!--          <a th:href="@{/cart}">
+		                        <img th:src="@{/customer/assets/img/icon/cart.png}" alt="Cart">
+		                        <span th:text="${#lists.size(cart.cartproducts)}">0</span>
+		                    </a>  --> 
+		                    <div class="price">
+		                        <span th:text="${#authorization.expression('isAuthenticated()')} ?
+								        ${#numbers.formatDecimal(
+								            (#aggregates.sum(cart.cartproducts.![product.price * quantity]) ?: 0),
+								            0,'COMMA',0,'POINT'
+								        ) + ' ₫'} :
+								        ' ' ">
+								</span>
+		                    </div>
+		                </div>
+		            </div>
+		        </div>
+		    </div>
+    </header>
+      
+  </div>
+</html>

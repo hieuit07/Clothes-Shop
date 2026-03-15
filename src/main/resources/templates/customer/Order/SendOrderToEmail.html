@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+	<h2>Xin chào [[${name}]]</h2>
+	
+	<p>Chúng tôi đã nhận đơn hàng của bạn.</p>
+	
+	<p><b>Mã đơn:</b> [[${orderId}]]</p>
+	<p><b>Địa chỉ:</b> [[${address}]]</p>
+	
+	<table border="1" cellpadding="5">
+	    <tr>
+	        <th>Sản phẩm</th>
+	        <th>Số lượng</th>
+	        <th>Giá</th>
+	    </tr>
+	
+	    <tr th:each="d : ${details}">
+	        <td th:text="${d.name}"></td>
+	        <td th:text="${d.quantity}"></td>
+	        <td th:text="${#numbers.formatDecimal(d.price, 0, 'COMMA', 0, 'POINT')}"></td>
+	    </tr>
+	
+	</table>
+
+	<p><b>Tổng tiền:</b> [[${#numbers.formatDecimal(total, 0, 'COMMA', 0, 'POINT')}]] VND</p>
+	
+	<p>Cảm ơn bạn!</p>
+
+</body>
+</html>

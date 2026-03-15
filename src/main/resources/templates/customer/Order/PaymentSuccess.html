@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thanh toán thành công</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <th:block th:insert="~{customer/layout/css :: css}"></th:block>
+    <style>
+
+        .success-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 40px 30px;
+            max-width: 650px;
+            margin:auto;
+            margin-bottom:50px;
+            margin-top: 50px;
+            width: 100%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            animation: fadeUp 0.8s ease forwards;
+        }
+
+        .check-icon {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: #28a745;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            animation: pop 0.6s ease forwards;
+        }
+
+        .check-icon i {
+            font-size: 48px;
+            color: #fff;
+        }
+
+        .success-title {
+            font-size: 26px;
+            font-weight: 700;
+            color: #2e7d32;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .success-text {
+            color: #666;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .order-info {
+            background: #f6fdf9;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 25px;
+        }
+
+        .order-info p {
+            margin: 6px 0;
+            font-size: 15px;
+        }
+
+        .order-info span {
+            font-weight: 600;
+        }
+
+        .product-list {
+            margin-top: 10px;
+        }
+
+        .product-item {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed #ddd;
+            padding: 10px 0;
+            font-size: 15px;
+        }
+
+        .product-item:last-child {
+            border-bottom: none;
+        }
+
+        .product-name {
+            font-weight: 600;
+        }
+
+        .product-qty {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .product-price {
+            font-weight: 600;
+            color: #2e7d32;
+        }
+
+        .btn-home {
+            background: linear-gradient(135deg, #28a745, #4cd964);
+            border: none;
+            padding: 12px 28px;
+            color: #fff;
+            font-weight: 600;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-home:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(40, 167, 69, 0.3);
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0); }
+            70% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+        <!-- Page Preloder -->
+	       
+           <div id="preloder">
+               <div class="loader"></div>
+           </div>
+           
+           <!-- Header Section Begin -->
+        <div th:replace="~{customer/layout/header :: header}"></div>
+		<div class="success-card">
+		
+		    <!-- Icon -->
+		    <div class="check-icon">
+		        <i class="fa-solid fa-check"></i>
+		    </div>
+		
+		    <h1 class="success-title">Thanh toán thành công 🎉</h1>
+		    <p class="success-text">
+		        Cảm ơn bạn đã mua hàng. Dưới đây là thông tin đơn hàng của bạn.
+		    </p>
+		
+		    <!-- Order info -->
+		    <div class="order-info">
+		        <p>Mã đơn hàng: <span th:text="${saleorder.code}">DH001</span></p>
+		        <p>Tổng tiền: 
+		            <span th:text="${#numbers.formatDecimal(saleorder.total,0,'COMMA',0,'POINT')} + ' ₫'">
+		                1.200.000 ₫
+		            </span>
+		        </p>
+		        <p>Phương thức: <span th:text="${saleorder.paymentMethod}">VNPay</span></p>
+		    </div>
+		
+		    <!-- Product list -->
+		    <div class="order-info">
+		        <h6 class="fw-bold mb-2">
+		            <i class="fa-solid fa-box me-1"></i> Sản phẩm đã đặt
+		        </h6>
+		
+		        <div class="product-list">
+		            <div th:each="item : ${productOrder}" class="product-item">
+		                <div>
+		                    <div class="product-name" th:text="${item.name}">Áo thun nam</div>
+		                    <div class="product-qty">
+		                        Số lượng: <span th:text="${item.quantity}">2</span>
+		                    </div>
+		                </div>
+		                <div class="product-price"
+		                     th:text="${#numbers.formatDecimal(item.price,0,'COMMA',0,'POINT')} + ' ₫'">
+		                    300.000 ₫
+		                </div>
+		            </div>
+		        </div>
+		    </div>
+		
+		    <!-- Actions -->
+		    <div class="d-flex justify-content-center gap-3 mt-3">
+		        <a th:href="@{/home}" class="btn btn-home">
+		            <i class="fa-solid fa-house me-1"></i> Về trang chủ
+		        </a>
+		        <a th:href="@{/user/orders}" class="btn btn-outline-success rounded-pill px-4">
+		            Xem đơn hàng
+		        </a>
+		    </div>
+		
+		</div>
+		<!-- footer stater -->
+           <div th:replace="~{customer/layout/footer :: footer}"></div>
+           <!-- footer end -->
+           <!-- js -->
+           <div th:replace="~{customer/layout/js :: js}"></div>
+
+</body>
+</html>

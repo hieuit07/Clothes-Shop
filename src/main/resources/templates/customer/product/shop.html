@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+	
+	<head>
+	    <meta charset="UTF-8">
+	    <title>Male Fashion</title>
+	
+	    <!-- Google Font -->
+	    <link th:href="@{https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800;900&display=swap}"
+	          rel="stylesheet">
+	
+	    <!-- Css -->
+	    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+	    <th:block th:insert="~{customer/layout/css :: css}"></th:block>
+	    <style>
+	       .toast-success {
+			    position: fixed;
+			    top: 20px;
+			    right: 20px;
+			    z-index: 9999;
+			    min-width: 300px;
+			    animation: slideIn 0.4s ease;
+			}
+			
+			@keyframes slideIn {
+			    from {
+			        opacity: 0;
+			        transform: translateX(50px);
+			    }
+			    to {
+			        opacity: 1;
+			        transform: translateX(0);
+			    }
+			}
+			.toast-success{
+			    position: fixed;
+			    top: 20px;
+			    right: 20px;
+			    background: #28a745;
+			    color: #fff;
+			    padding: 12px 20px;
+			    border-radius: 8px;
+			    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+			    z-index: 9999;
+			    font-weight: 500;
+			
+			    transform: translateX(120%);
+			    opacity: 0;
+			    transition: all 0.5s ease;
+			}
+			
+			.toast-success.show{
+			    transform: translateX(0);
+			    opacity: 1;
+			}
+			
+			.toast-success.hide{
+			    transform: translateX(120%);
+			    opacity: 0;
+			}
+			.shop__sidebar__search {
+			    display: flex;
+			    align-items: center;
+			    gap: 8px;
+			}
+			/* Nút reset */
+			.btn-reset {
+			    padding: 7px 14px;
+			    border-radius: 20px;
+			
+			    background: #dc3545;
+			    color: white;
+			
+			    font-size: 13px;
+			    text-decoration: none;
+			
+			    transition: all 0.3s ease;
+			}
+			
+			/* Hover */
+			.btn-reset:hover {
+			    background: #b52a37;
+			    transform: translateY(-2px);
+			    box-shadow: 0 4px 10px rgba(220,53,69,0.3);
+			}
+			
+			/* Click */
+			.btn-reset:active {
+			    transform: scale(0.95);
+			}
+			/* Form search */
+			.search-form {
+			    display: flex;
+			    flex: 1;
+			    border: 1px solid #ddd;
+			    border-radius: 30px;
+			    overflow: hidden;
+			    background: #fff;
+			}
+			
+			/* Input */
+			.search-form input {
+			    border: none;
+			    outline: none;
+			    padding: 8px 15px;
+			    width: 100%;
+			    font-size: 14px;
+			}
+			
+			/* Nút search */
+			.btn-search {
+			    background: transparent;
+			    border: none;
+			    padding: 0 15px;
+			    cursor: pointer;
+			    transition: all 0.3s ease;
+			}
+			
+			.btn-search:hover {
+			    background: #f2f2f2;
+			}
+			
+	    </style>
+	</head>
+	<body>
+	       <!-- Page Preloder -->
+	       
+           <div id="preloder">
+               <div class="loader"></div>
+           </div>
+           
+           <!-- Header Section Begin -->
+           <div th:replace="~{customer/layout/header :: header}"></div>
+           <!-- Header Section End -->
+           <div th:if="${success}"
+			     class="alert alert-success alert-dismissible fade show toast-success"
+			     role="alert">
+			    <span th:text="${success}"></span>
+			</div>
+           <!-- Breadcrumb Section Begin -->
+           <section class="breadcrumb-option">
+			    <div class="container">
+			        <div class="row">
+			            <div class="col-lg-12">
+			                <div class="breadcrumb__text">
+			                    <h4>Shop</h4>
+			                    <div class="breadcrumb__links">
+			                        <a th:href="@{/home}">Home</a>
+			                        <span>Shop</span>
+			                    </div>
+			                </div>
+			            </div>
+			        </div>
+			    </div>
+           </section>
+           
+           
+           <!-- Breadcrumb Section End -->
+           
+           <!-- Shop Section Begin -->
+            <section class="shop spad">
+				    <div class="container">
+				        <div class="row">
+				            <!-- SIDEBAR -->
+				            <div class="col-lg-3">
+				                <div class="shop__sidebar">
+				
+				                    <div class="shop__sidebar__search">
+
+									    <form th:action="@{/shop/products/search}"
+									          method="get"
+									          class="search-form">
+									
+									        <input type="text"
+									               name="keyword"
+									               placeholder="Search..."
+									               th:value="${param.keyword}">
+									
+									        <button type="submit" class="btn-search">
+									            <span class="icon_search"></span>
+									        </button>
+									
+									    </form>
+									
+									    <a th:href="@{/shop/products}"
+									       class="btn-reset">
+									        Reset
+									    </a>
+									
+									</div>
+				
+				                    <div class="shop__sidebar__accordion">
+				                        <div class="accordion" id="accordionExample">
+				
+				                            <!-- CATEGORIES -->
+				                            <div class="card">
+				                                <div class="card-heading">
+				                                    <a data-toggle="collapse" data-target="#collapseOne">Categories</a>
+				                                </div>
+				                                <div id="collapseOne" class="collapse show">
+				                                    <div class="card-body">
+				                                        <div class="shop__sidebar__categories">
+				                                            <ul class="nice-scroll">
+				                                                <li th:each="c : ${categories}">
+																    <a th:href="@{/shop/products(
+																            categoryId=${c.id},
+																            brand=${param.brand},
+																            priceFrom=${param.priceFrom},
+																            priceTo=${param.priceTo},
+																            size=${param.size}
+																        )}"
+																       th:text="${c.name}">
+																    </a>
+                                                                </li>
+
+				                                            </ul>
+				                                        </div>
+				                                    </div>
+				                                </div>
+				                            </div>
+				
+				                            <!-- BRAND (TĨNH – CÓ THỂ ĐỘNG SAU) -->
+				                            <div class="card">
+				                                <div class="card-heading">
+				                                    <a data-toggle="collapse" data-target="#collapseTwo">Branding</a>
+				                                </div>
+				                                <div id="collapseTwo" class="collapse show">
+				                                    <div class="card-body">
+				                                        <div class="shop__sidebar__brand">
+				                                            <ul>
+				                                                <li th:each="b : ${brands}">
+																    <a th:href="@{/shop/products(
+																            brand=${b},
+																            categoryId=${param.categoryId},
+																            priceFrom=${param.priceFrom},
+																            priceTo=${param.priceTo},
+																            size=${param.size}
+																            
+																        )}" th:text="${b}">
+																        Gucci
+																    </a>
+                                                                </li>
+
+				                                            </ul>
+				                                        </div>
+				                                    </div>
+				                                </div>
+				                            </div>
+				
+				                            <!-- PRICE (TĨNH) -->
+				                            <div class="card">
+				                                <div class="card-heading">
+				                                    <a data-toggle="collapse" data-target="#collapseThree">Filter Price</a>
+				                                </div>
+				                                <div  id="collapseThree" class="collapse show">
+				                                    <div class="card-body">
+				                                        <div class="shop__sidebar__price">
+				                                            <ul>
+				                                                <li>
+																    <a th:href="@{/shop/products(
+																            priceFrom=500000,
+																            priceTo=1000000,
+																            categoryId=${param.categoryId},
+																            brand=${param.brand},
+																            size=${param.size}
+																            
+																        )}">
+																        500k - 1tr
+																    </a>
+                                                                </li>
+                                                                <li>
+																    <a th:href="@{/shop/products(
+																            priceFrom=1000000,
+																            priceTo=2000000,
+																            categoryId=${param.categoryId},
+																            brand=${param.brand},
+																            size=${param.size},
+																            direction='ASC'
+																        )}">
+																        1tr - 2tr
+																    </a>
+                                                                </li>
+				                                            </ul>
+				                                        </div>
+				                                    </div>
+				                                </div>
+				                            </div>
+				                            <div class="card">
+				                               <div class="card-heading">
+				                                    <a data-toggle="collapse" data-target="#collapseForn">Size</a>
+				                                </div>
+				                                <div id="collapseForn" class="collapse show">
+				                                    <div class="card-body">
+				                                        <div class="shop__sidebar__size">
+								                               <form th:action="@{/shop/products}" method="get" id="sizeForm">
+
+																    <input type="hidden" name="categoryId" th:value="${param.categoryId}">
+																    <input type="hidden" name="brand" th:value="${param.brand}">
+																    <input type="hidden" name="priceFrom" th:value="${param.priceFrom}">
+																    <input type="hidden" name="priceTo" th:value="${param.priceTo}">
+																
+																    <label th:each="s : ${Sizes}" th:for="'size_' + ${s}"
+																    th:classappend="${param.size != null and param.size[0] == s ? 'active' : ''}">
+																        <input type="radio"
+																               th:id="'size_' + ${s}"
+																               name="size"
+																               th:value="${s}"
+																               th:checked="${param.size != null and param.size[0] == s}"
+																               onchange="this.form.submit()">
+																        <span th:text="${s}"></span>
+																    </label>
+
+                                                               </form>
+
+                                                        </div>
+                                                   </div>
+                                              </div>
+				                            </div>
+				                            
+				                            
+				                        </div>
+				                    </div>
+				
+				                </div>
+				            </div>
+				
+				            <!-- PRODUCT LIST -->
+				            <div class="col-lg-9">
+				
+				                <!-- TOP OPTION -->
+				                <div class="shop__product__option">
+				                    <div class="row">
+				                        <div class="col-lg-6 col-md-6 col-sm-6">
+				                            <div class="shop__product__option__left">
+				                              
+				                                <p>
+				                                    Showing
+				                                    <span>1</span> –
+				                                    <span th:text="${productPage.numberOfElements}">10</span>
+				                                    of
+				                                    <span th:text="${productPage.totalElements}">10</span>
+				                                    results
+				                                </p>
+				                             
+				                            </div>
+				                        </div>
+				
+				                        <div class="col-lg-6 col-md-6 col-sm-6">
+				                            <div class="shop__product__option__right">
+				                                <p>Sort by:</p>
+				                                <form th:action="@{/shop/products}" method="get">
+
+												    <input type="hidden" name="categoryId" th:value="${param.categoryId}">
+												    <input type="hidden" name="brand" th:value="${param.brand}">
+												    <input type="hidden" name="priceFrom" th:value="${param.priceFrom}">
+												    <input type="hidden" name="priceTo" th:value="${param.priceTo}">
+												    <input type="hidden" name="size" th:value="${param.size}">
+												    
+												    <select name="sort" onchange="this.form.submit()">
+												        <option value="">Default</option>
+												        <option value="ASC" th:selected="${param.sort == 'ASC'}">
+												            Price Low → High
+												        </option>
+												        <option value="DESC" th:selected="${param.sort == 'DESC'}">
+												            Price High → Low
+												        </option>
+												    </select>
+											    </form>
+				                            </div>
+				                        </div>
+				                    </div>
+				                </div>
+				
+				                <!-- PRODUCTS -->
+				                <div class="row">
+				                    <div class="col-lg-4 col-md-6 col-sm-6"
+				                         th:each="p : ${products}">
+				
+				                        <div class="product__item">
+				
+				                                <div class="product__item__pic set-bg" th:onclick="|window.location.href='@{/shop/products/{id}(id=${p.id})}'|"
+     													th:attr="data-setbg=@{/UploadFiles/{img}(img=${p.avatar})}">
+				
+				                                
+				
+				                                <ul class="product__hover">
+				                                    <li>
+				                                        <a th:href="@{/wishlist/add/{id}(id=${p.id})}">
+				                                            <img th:src="@{/customer/assets/img/icon/heart.png}" alt="">
+				                                        </a>
+				                                    </li>
+				                                    <li>
+				                                        <a th:href="@{/product/{id}(id=${p.id})}">
+				                                            <img th:src="@{/customer/assets/img/icon/search.png}" alt="">
+				                                        </a>
+				                                    </li>
+				                                </ul>
+				                            </div>
+				
+				                            <div class="product__item__text">
+				                                <h6>
+				                                    <a th:href="@{/shop/products/{id}(id=${p.id})}"
+				                                       th:text="${p.name}">
+				                                        Product name
+				                                    </a>
+				                                </h6>
+				
+				                                <form th:if="${#authorization.expression('isAuthenticated()')}" 
+				                                      th:action="@{/cart/add/{id}(id=${p.id})}" method="post" class="d-inline">
+				                                    <input name="productId" th:value="${p.id}" type="hidden" >
+												    <button type="submit" class="add-cart btn btn-link p-0">
+												        + Add To Cart
+												    </button>
+                                                </form>
+                                                <span class="symbol" th:if="${#authorization.expression('isAuthenticated()') == false}">
+		                                            <a href="#"><i class='bx bx-heart'></i></a>
+		                                            <button type="button"
+		                                            		th:data-id="${p.id}"
+		                                            		th:data-name="${p.name}"
+		                                            		th:onclick="addToCart(this.dataset.id, 1, this.dataset.name)"
+		                                            		class="add-cart btn btn-link p-0">
+														+ Add To Cart </button>
+                                                </span>
+				                                <!--  
+				                                <div class="rating">
+				                                    <i class="fa fa-star"
+				                                       th:each="i : ${#numbers.sequence(1, p.rating)}"></i>
+				                                    <i class="fa fa-star-o"
+				                                       th:each="i : ${#numbers.sequence(1, 5 - p.rating)}"></i>
+				                                </div>
+				                                -->
+				                                <h5 th:text="${#numbers.formatDecimal(p.price,0,'COMMA',0,'POINT')} + ' ₫'">
+				                                    0 ₫
+				                                </h5>
+				                            </div>
+				                        </div>
+				                    </div>
+				                </div>
+				
+				                <!-- PAGINATION -->
+				                
+				                <div class="row">
+				                    <div class="col-lg-12">
+				                        <div class="product__pagination">
+				                            <a th:each="i : ${#numbers.sequence(0, productPage.totalPages - 1)}"
+				                               th:href="@{/shop/products(page=${i})}"
+				                               th:text="${i + 1}"
+				                               th:classappend="${i == productPage.number} ? 'active' : ''">
+				                            </a>
+				                        </div>
+				                    </div>
+				                </div>
+				                
+				            </div>
+				        </div>
+				    </div>
+           </section>
+            
+           <!-- Shop Section End -->
+           <!-- footer stater -->
+           <div th:replace="~{customer/layout/footer :: footer}"></div>
+           <!-- footer end -->
+           <!-- js -->
+           <div th:replace="~{customer/layout/js :: js}"></div>
+           <script>
+           function addToCart(productId, quantity, name) {
+
+        	    fetch('/cart/add?productId=' + productId + '&addQuantity=' + quantity + '&name=' + encodeURIComponent(name), {
+        	        method: 'POST'
+        	    })
+        	    .then(res => res.json())
+        	    .then(data => {
+        	        if (data.success) {
+
+        	            // update cart number
+        	            document.getElementById("totalProducts").innerText = data.totalProducts;
+
+        	            // ==== TẠO TOAST ====
+        	            showToast("Thêm vào giỏ hàng thành công!");
+
+        	        }
+        	    });
+        	}
+           function showToast(message) {
+        	    const toast = document.createElement("div");
+        	    toast.className = "toast-success";
+        	    toast.innerHTML = `
+        	        <i class="fa fa-check-circle me-2"></i> ${message}
+        	    `;
+
+        	    document.body.appendChild(toast);
+
+        	    // animation vào
+        	    setTimeout(() => {
+        	        toast.classList.add("show");
+        	    }, 100);
+
+        	    // Ẩn sau 4s
+        	    setTimeout(() => {
+        	        toast.classList.remove("show");
+        	        toast.classList.add("hide");
+
+        	        setTimeout(() => {
+        	            toast.remove();
+        	        }, 500);
+        	    }, 4000);
+        	}
+				
+				document.addEventListener("DOMContentLoaded", function () {
+				    const alertBox = document.querySelector(".toast-success");
+				    if (!alertBox) return;
+
+				    setTimeout(() => {
+				        alertBox.style.transition = "all 0.5s ease";
+				        alertBox.style.transform = "translateX(120%)";
+				        alertBox.style.opacity = "0";
+
+				        setTimeout(() => {
+				            alertBox.remove();
+				        }, 500);
+				    }, 4000);
+				});
+	</script>
+	</body>
+</html>

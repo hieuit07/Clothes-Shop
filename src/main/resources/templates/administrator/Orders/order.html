@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Home Page</title>
+    <th:block th:insert="~{administrator/layout/css :: css}"></th:block>
+    <style>
+          .toast-success {
+			    position: fixed;
+			    top: 20px;
+			    right: 20px;
+			    z-index: 9999;
+			    min-width: 300px;
+			    animation: slideIn 0.4s ease;
+			}
+			
+			@keyframes slideIn {
+			    from {
+			        opacity: 0;
+			        transform: translateX(50px);
+			    }
+			    to {
+			        opacity: 1;
+			        transform: translateX(0);
+			    }
+			}
+			.toast-success{
+			    position: fixed;
+			    top: 20px;
+			    right: 20px;
+			    background: #28a745;
+			    color: #fff;
+			    padding: 12px 20px;
+			    border-radius: 8px;
+			    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+			    z-index: 9999;
+			    font-weight: 500;
+			
+			    transform: translateX(120%);
+			    opacity: 0;
+			    transition: all 0.5s ease;
+			}
+			
+			.toast-success.show{
+			    transform: translateX(0);
+			    opacity: 1;
+			}
+			
+			.toast-success.hide{
+			    transform: translateX(120%);
+			    opacity: 0;
+			}
+    
+    </style>
+</head>
+
+<body>
+        <div th:if="${success}"
+			    class="alert alert-success alert-dismissible fade show toast-success"
+				role="alert">
+				<span th:text="${success}"></span>
+		</div>
+		<div class="layout">
+		
+		    <!-- ========== SIDEBAR ========== -->
+		    <aside class="sidebar">
+		        <div class="logo">
+		            <span class="logo-icon">◉</span>
+		            <span class="logo-text">Adminmart</span>
+		        </div>
+		        
+		        <th:block th:replace="~{administrator/layout/sidebar :: sidebar}"></th:block>
+		    </aside>
+		
+		    <!-- ========== MAIN ========== -->
+		    <div class="main">
+		
+		        <!-- ===== TOPBAR ===== -->
+		        <th:block th:replace="~{administrator/layout/header :: header}"></th:block>
+		
+		        <!-- ===== CONTENT ===== -->
+		         <div class="page-wrapper">
+					<!-- ============================================================== -->
+					<!-- Bread crumb and right sidebar toggle -->
+					<!-- ============================================================== -->
+					<div class="page-breadcrumb">
+						<div class="row">
+							<div class="col-7 align-self-center">
+								<h2
+									class="page-title text-truncate text-dark font-weight-medium mb-1">List
+									Order</h2>
+							</div>
+						</div>
+					</div>
+					<!-- ============================================================== -->
+					<!-- End Bread crumb and right sidebar toggle -->
+					<!-- ============================================================== -->
+					<!-- ============================================================== -->
+					<!-- Container fluid  -->
+					<!-- ============================================================== -->
+					<div class="container-fluid">
+						<!-- ============================================================== -->
+						<!-- Start Page Content -->
+						<!-- ============================================================== -->
+						<!-- basic table -->
+						<div class="row">
+							<div class="col-12">
+								<div class="card">
+									<div class="card-body">
+										
+										<div class="table-responsive">
+		
+											<div class="row">
+		
+												<div class="col-md-9">
+													<div class="form-group mb-4">
+														<form method="get" th:action="@{/staff/order}" class="form-inline mb-3">
+															<input type="hidden" name="column" th:value="${column}">
+															<input type="hidden" name="direction" th:value="${direction}"> 
+															<input type="hidden" name="page" th:value="${currentPage}"> 
+															<div class="form-group mr-2">
+																<select name="size" class="form-control" onchange="this.form.submit()">
+																	<option th:value="3" th:selected="${pageSize==3}">3</option>
+																	<option th:value="5" th:selected="${pageSize==5}">5</option>
+																	<option th:value="7" th:selected="${pageSize==7}">7</option>
+																	<option th:value="11" th:selected="${pageSize==11}">11</option>
+																</select>
+															</div>
+															<div class="form-group mr-2">
+																<input type="text" class="form-control" name="keyword"
+																	placeholder="Key word..." th:value="${keyword}">
+															</div>
+		
+															<div class="form-group mr-2">
+																<input type="date" class="form-control" name="fromDate"
+																	th:value="${fromDate != null ? #temporals.format(fromDate, 'yyyy-MM-dd') : ''}">
+															</div>
+		
+															<div class="form-group mr-2">
+																<input type="date" class="form-control" name="toDate"
+																	th:value="${toDate != null ? #temporals.format(toDate, 'yyyy-MM-dd') : ''}">
+															</div>
+															<div class="form-group mr-2">
+																<select class="form-control mr-2" name="orderStatusId">
+																    <option th:value="0">-- All orders --</option>
+																    <option th:each="orderStatus : ${orderStatuses}" th:value="${orderStatus.id}"
+																            th:text="${orderStatus.name}"
+																            th:selected="${orderStatusId != null} ? ${orderStatus.id} == ${orderStatusId} : false">
+																    </option>
+																</select>
+															</div>
+		
+															<button type="submit" class="btn btn-primary">Search</button>
+		
+															<a class="btn btn-outline-secondary ml-2"
+																th:href="@{/staff/order}">Reset</a>
+														</form>
+													</div>
+												</div>
+		
+												<div class="col-md-3">
+													<ul class="pagination float-right">
+														<li class="page-item disabled"><a class="page-link"
+															href="#" tabindex="-1">Previous</a></li>
+														<li class="page-item active"><a class="page-link"
+															href="#">1</a></li>
+														<li class="page-item"><a class="page-link" href="#">2
+																<span class="sr-only">(current)</span>
+														</a></li>
+														<li class="page-item"><a class="page-link" href="#">3</a></li>
+														<li class="page-item"><a class="page-link" href="#">Next</a>
+														</li>
+													</ul>
+												</div>
+											</div>
+		
+											<table class="table">
+												<thead>
+													<tr>
+														<th scope="col">No.</th>
+		
+														<th scope="col">
+		
+															<a th:href="@{${requestURI}(
+																	page=${currentPage},
+																	size=${pageSize},
+																	column='id',
+																	direction=${direction == 'asc' ? 'desc' : 'asc'})}">ID</a>
+															<small th:if="${column=='id'}"
+																	th:text="'(' + (${direction != null ? direction.toUpperCase() : 'ASC'}) + ')'">
+															</small>
+														</th>
+														
+														<th scope="col">Code</th>
+														<th scope="col">User</th>
+														<th scope="col">Total</th>
+		
+														<th scope="col">
+															 <a th:href="@{${requestURI}(
+																	page=${currentPage},
+																	size=${pageSize},
+																	column='orderStatus.name',
+																	direction=${direction == 'asc' ? 'desc' : 'asc'})}">Order status</a>
+															<small th:if="${column=='orderstatus.name'}"
+																th:text="'(' + (${direction != null ? direction.toUpperCase() : 'ASC'}) + ')'">
+															</small>
+		
+														</th>
+														
+														<th scope="col">
+															<a th:href="@{${requestURI}(
+																page=${currentPage},
+																size=${pageSize},
+																column='deliveryDate',
+																direction=${direction == 'asc' ? 'desc' : 'asc'})}">Delivery date
+															</a> 
+															<span th:text="${column=='deliveryDate' ? '('+direction.toUpperCase()+')' : ''}"></span>
+														</th>
+		
+														<th scope="col">
+															<a th:href="@{${requestURI}(
+																	page=${currentPage},
+																	size=${pageSize},
+																	column='customerName',
+																	direction=${direction == 'asc' ? 'desc' : 'asc'})}">Customer name
+															</a>
+															
+															<small th:if="${column=='customerName'}"
+																th:text="'(' + (${direction != null ? direction.toUpperCase() : 'ASC'}) + ')'">
+															</small>
+														</th>
+														<th scope="col">Mobile</th>
+														<th scope="col">Email</th>
+														<th scope="col">Address</th>
+														<th scope="col">Create by</th>
+														<th scope="col">Update by</th>
+		
+														<th scope="col">
+															<a th:href="@{${requestURI}(
+																page=${currentPage},
+																size=${pageSize},
+																column='createDate',
+																direction=${direction == 'asc' ? 'desc' : 'asc'})}">Create date
+															</a> 
+															<span th:text="${column=='createDate' ? '('+direction.toUpperCase()+')' : ''}"></span>
+														</th>
+		
+														<th scope="col">Update date</th>
+														<th scope="col">Status</th>
+														<th scope="col">Delivery Status</th>
+														<th scope="col">Description</th>
+														
+													</tr>
+												</thead>
+												<tbody>
+		
+													<tr th:each="order, loop : ${orders}">
+														<td scope="col" th:text="${loop.index + 1}"></td>
+														<td scope="col" th:text="${order.id}"></td>
+														<td scope="col" th:text="${order.code}"></td>
+															
+														<td scope="col"
+															th:text="${order.UserCreate != null ? order.UserCreate.username : ''}"></td>
+														<td align="right"
+															th:text="${#numbers.formatDecimal(order.total, 0, 'POINT', 0, 'COMMA')}">
+														</td>
+														<td scope="col"
+															th:text="${order.orderstatus != null ? order.orderstatus.name : ''}">
+														</td>
+														
+														<td scope="col" th:text="${order.deliveryDate != null ? 
+																#temporals.format(order.deliveryDate, 'dd-MM-yyyy') : ''}">
+														</td>
+		
+														<td scope="col" th:text="${order.customerName}"></td>
+														<td scope="col" th:text="${order.customerMobile}"></td>
+														<td scope="col" th:text="${order.customerEmail}"></td>
+														<td scope="col" th:text="${order.customerAddress}"></td>
+														<td scope="col"
+															th:text="${order.createBy != null ? order.createBy.username: ''}">
+														</td>	
+														<td scope="col"
+															th:text="${order.updateBy != null ? order.updateBy.username: ''}"></td>
+														
+														<td scope="col" th:text="${order.createDate != null ? 
+															#temporals.format(order.createDate, 'dd-MM-yyyy') : ''}"></td>
+														
+														<td scope="col" th:text="${order.updateDate != null ?
+															#temporals.format(order.updateDate, 'dd-MM-yyyy') : ''}"></td>
+														
+														<td scope="col"><span
+															th:text="${order.status} ? 'Active' : 'Inactive'"></span></td>
+														<td>
+
+														    <select class="form-control form-control-sm delivery-status"
+														            th:data-id="${order.id}">
+														
+														        <option value="Chờ xác nhận"
+														            th:selected="${statusMap[order.id] == 'Chờ xác nhận'}">
+														            Pending
+														        </option>
+														
+														        <option value="Đang đóng hàng"
+														            th:selected="${statusMap[order.id] == 'Đang đóng hàng'}">
+														            packing
+														        </option>
+														
+														        <option value="Đang vận chuyển"
+														            th:selected="${statusMap[order.id] == 'Đang vận chuyển'}">
+														            Shipping
+														        </option>
+														
+														        <option value="Đã bị hủy"
+														            th:selected="${statusMap[order.id] == 'Đã bị hủy'}">
+														            Cancelled
+														        </option>
+														        
+														        <option value="Đã giao hàng"
+														            th:selected="${statusMap[order.id] == 'Đã giao hàng'}">
+														            Delivered
+														        </option>
+														
+														    </select>
+														
+														</td>
+														<td scope="col" th:text="${order.description}"></td>
+														<!-- 
+														<td scope="col" style="white-space: nowrap"><a
+															th:href="@{/admin/order/edit(id=${order.id})}"
+															role="button" class="btn btn-primary btn-sm">Edit</a> <a
+															th:href="@{/admin/order/delete(id=${order.id})}"
+															role="button" class="btn btn-danger btn-sm"
+															onclick="return confirm('Are you sure?')">Delete</a></td>  -->
+													</tr>
+												</tbody>
+												<tfoot>
+													<tr>
+														<th scope="col">No.</th>
+														<th scope="col">Id</th>
+														<th scope="col">Code</th>
+														<th scope="col">User</th>
+														<th scope="col">Total</th>
+														<th scope="col">Order status</th>
+														<th scope="col">Delivery date</th>
+														<th scope="col">Customer name</th>
+														<th scope="col">Customer mobile</th>
+														<th scope="col">Customer email</th>
+														<th scope="col">Customer address</th>
+														<th scope="col">Create by</th>
+														<th scope="col">Update by</th>
+														<th scope="col">Create date</th>
+														<th scope="col">Update date</th>
+														<th scope="col">Status</th>
+														<th scope="col">Delivery Status</th>
+														<th scope="col">Description</th>
+														
+													</tr>
+												</tfoot>
+											</table>
+		
+											<div class="row">
+		
+												<div class="col-md-6">
+													<ul class="pagination float-right">
+														<!-- Previous -->
+														<li class="page-item"
+															th:classappend="${ordersPage.first} ? ' disabled' : ''">
+															<a class="page-link" th:href="@{${requestURI}(
+																page=${currentPage-1}, 
+																size=${pageSize},
+																column=${column},
+																direction=${direction == 'asc' ? 'desc' : 'asc'})}">Previous
+															</a>
+														</li>
+		
+														<!-- Page numbers -->
+														<li class="page-item"
+															th:each="i : ${#numbers.sequence(0, ordersPage.totalPages-1)}"
+															th:classappend="${i}==${currentPage} ? ' active' : ''">
+															<a class="page-link" th:text="${i+1}" 
+																th:href="@{${requestURI}(
+																page=${i}, 
+																size=${pageSize},
+																column=${column},
+																direction=${direction == 'asc' ? 'desc' : 'asc'})}">
+															</a>
+														</li>
+		
+														<!-- Next -->
+														<li class="page-item"
+															th:classappend="${ordersPage.last} ? ' disabled' : ''">
+															<a class="page-link"
+																th:href="@{${requestURI}(
+																	page=${currentPage+1}, 
+																	size=${pageSize},
+																	column=${column},
+																	direction=${direction == 'asc' ? 'desc' : 'asc'})}">Next
+															</a>
+														</li>
+													</ul>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<!-- ============================================================== -->
+					<!-- End Container fluid  -->
+					<!-- ============================================================== -->
+					<!-- ============================================================== -->
+					<!-- footer -->
+					<!-- ============================================================== -->
+
+					<!-- ============================================================== -->
+					<!-- End footer -->
+					<!-- ============================================================== -->
+				</div>
+		    </div>
+		</div>
+		<script th:src="@{https://cdn.jsdelivr.net/npm/sweetalert2@11}"></script>
+		<script type="text/javascript">
+				document.querySelectorAll(".delivery-status").forEach(select => {
+		
+				    select.addEventListener("change", function () {
+		
+				        fetch('/staff/order/update-delivery-status?orderId=' + this.dataset.id + '&status='+ this.value, {
+				            method: 'POST',
+				        }).then(res => res.json())
+					    .then(data => {
+					        if(data.success == true){
+					        	Swal.fire({
+							        icon: 'success',
+							        title: 'Đổi trạng thái thành công!',
+							        text: 'Đơn hàng đã được đổi trạng thái.',
+							        confirmButtonText: 'OK'
+							    });
+					        }else{
+					        	Swal.fire({
+					        	    icon: 'error',
+					        	    title: 'Đổi trạng thái thất bại!',
+					        	    text: 'Đơn hàng chưa được đổi trạng thái.',
+					        	    confirmButtonText: 'Thử lại'
+					        	});
+					        }
+					    });
+		
+				    });
+		
+				});
+		
+		</script>
+
+</body>
+</html>

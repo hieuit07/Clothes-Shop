@@ -1,0 +1,14 @@
+	<div class="topbar" data-navbarbg="skin6" th:fragment="header">
+		<header class="topbar" style="width: 100%">
+		            <div class="left">
+		                <h3>Good Morning  <span th:text="${User.username}"></span></h3>
+		            </div>
+		
+		            <div class="right">
+		                <span class="date" th:text="${TimeNow}">Aug 19</span>
+		                <span class="user">
+		                    Hello, <b th:text="${User.username}">Jason</b>
+		                </span>
+		            </div>
+	    </header>
+	</div>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Home Page</title>
+    <th:block th:insert="~{administrator/layout/css :: css}"></th:block>
+     <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+     <style type="text/css">
+          div.topbar {
+			    display: flex;
+			    justify-content: space-between;
+			}
+     </style>
+</head>
+
+<body>
+
+		<div class="layout">
+		
+		    <!-- ========== SIDEBAR ========== -->
+		    <aside class="sidebar">
+		        <div class="logo">
+		            <span class="logo-icon">◉</span>
+		            <span class="logo-text">Adminmart</span>
+		        </div>
+		
+		        <th:block th:replace="~{administrator/layout/sidebar :: sidebar}"></th:block>
+		    </aside>
+		
+		    <!-- ========== MAIN ========== -->
+		    <div class="main">
+		
+		        <!-- ===== TOPBAR ===== -->
+		        <th:block th:replace="~{administrator/layout/header :: header}"></th:block>
+		
+		        <!-- ===== CONTENT ===== -->
+		        <div class="container-fluid mt-4">
+				    <h3 class="mb-4">📊 Dashboard</h3>
+				
+				    <!-- Cards -->
+				    <div class="row">
+				        <div class="col-md-3">
+				            <div class="card text-white bg-primary mb-3">
+				                <div class="card-body">
+				                    <h6>Tổng doanh thu</h6>
+				                    <h4 th:text="${#numbers.formatDecimal(totalRevenue,0,'COMMA',0,'POINT')} + ' VND'"></h4>
+				                </div>
+				            </div>
+				        </div>
+				
+				        <div class="col-md-3">
+				            <div class="card text-white bg-success mb-3">
+				                <div class="card-body">
+				                    <h6>Đơn hàng</h6>
+				                    <h4 th:text="${totalOrders}"></h4>
+				                </div>
+				            </div>
+				        </div>
+				
+				        <div class="col-md-3">
+				            <div class="card text-white bg-warning mb-3">
+				                <div class="card-body">
+				                    <h6>Người dùng</h6>
+				                    <h4 th:text="${totalUsers}"></h4>
+				                </div>
+				            </div>
+				        </div>
+				
+				        <div class="col-md-3">
+				            <div class="card text-white bg-danger mb-3">
+				                <div class="card-body">
+				                    <h6>Sản phẩm</h6>
+				                    <h4 th:text="${totalProducts}"></h4>
+				                </div>
+				            </div>
+				        </div>
+				    </div>
+				
+				    <!-- Charts -->
+				    <div class="row mt-4">
+					      <div class="col-md-6">
+					           <div class="col-md-12" style="margin-bottom: 25px">
+						            <canvas id="revenueChart"></canvas>
+						        </div>
+						        <div class="col-md-12">
+							        <canvas id="dailyRevenueChart"></canvas>
+							    </div>
+					      </div>
+				        
+				  <!--  <div class="col-md-6">
+				            <canvas id="orderChart"></canvas>
+				        </div> --> 
+				         
+					    <div class="col-md-6 mt-4">
+						    <canvas id="topProductChart"></canvas>
+						</div>
+				    </div>
+				</div>
+		        
+		    </div>
+		</div>
+       <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+       <script th:inline="javascript">
+            let topProductData = /*[[${topSellingProducts}]]*/ [];
+
+		    // Tên SP
+		    let productLabels = topProductData.map(item => item[0]);
+		
+		    // Số lượng bán
+		    let productValues = topProductData.map(item => item[1]);
+
+		    let revenueData = /*[[${revenueByMonth}]]*/ [];
+		    let orderData   = /*[[${ordersByMonth}]]*/ [];
+		    let dailyData = /*[[${revenueByDay}]]*/ [];
+
+			 // Label = ngày
+			 let dailyLabels = dailyData.map(item => item[0]);
+	
+			 // Value = tiền
+			 let dailyValues = dailyData.map(item => item[1]);
+		
+		    let revenueLabels = revenueData.map(item => 'Tháng ' + item[0]);
+		    let revenueValues = revenueData.map(item => item[1]);
+		
+		    let orderLabels = orderData.map(item => 'Tháng ' + item[0]);
+		    let orderValues = orderData.map(item => item[1]);
+		
+		    new Chart(document.getElementById('revenueChart'), {
+		        type: 'bar',
+		        data: {
+		            labels: revenueLabels,
+		            datasets: [{
+		                label: 'Doanh thu',
+		                data: revenueValues
+		            }]
+		        },
+		        options: {
+		            plugins: {
+		                title: {
+		                    display: true,
+		                    text: 'Doanh thu theo tháng',
+		                    position: 'bottom',   // 👈 nằm dưới biểu đồ
+		                    font: {
+		                        size: 16,
+		                        weight: 'bold'
+		                    },
+		                    padding: {
+		                        top: 10,
+		                        bottom: 20
+		                    }
+		                }
+		            }
+		        }
+		    });
+		/* 
+		    new Chart(document.getElementById('orderChart'), {
+		        type: 'line',
+		        data: {
+		            labels: orderLabels,
+		            datasets: [{
+		                label: 'Số đơn hàng',
+		                data: orderValues
+		            }]
+		        },
+		        options: {
+		            plugins: {
+		                title: {
+		                    display: true,
+		                    text: 'Số đơn hàng theo tháng',
+		                    position: 'bottom',   // 👈 nằm dưới biểu đồ
+		                    font: {
+		                        size: 16,
+		                        weight: 'bold'
+		                    },
+		                    padding: {
+		                        top: 10,
+		                        bottom: 0
+		                    }
+		                }
+		            }
+		        }
+		    });
+		    */
+		    new Chart(document.getElementById('dailyRevenueChart'), {
+		        type: 'line',
+		        data: {
+		            labels: dailyLabels,
+		            datasets: [{
+		                label: 'Doanh thu theo ngày',
+		                data: dailyValues,
+		                fill: false,
+		                tension: 0.3
+		            }]
+		        },
+		        options: {
+		            plugins: {
+		                title: {
+		                    display: true,
+		                    text: 'Doanh thu theo ngày',
+		                    position: 'bottom',   // 👈 nằm dưới biểu đồ
+		                    font: {
+		                        size: 16,
+		                        weight: 'bold'
+		                    },
+		                    padding: {
+		                        top: 10,
+		                        bottom: 0
+		                    }
+		                }
+		            }
+		        }
+		    });
+		    
+		    new Chart(document.getElementById('topProductChart'), {
+		        type: 'pie',
+		        data: {
+		            labels: productLabels,
+		            datasets: [{
+		                label: 'Số lượng bán',
+		                data: productValues
+		            }]
+		        },
+		        options: {
+		            plugins: {
+		                title: {
+		                    display: true,
+		                    text: 'Top sản phẩm bán chạy nhất',
+		                    position: 'bottom',   // 👈 nằm dưới biểu đồ
+		                    font: {
+		                        size: 16,
+		                        weight: 'bold'
+		                    },
+		                    padding: {
+		                        top: 10,
+		                        bottom: 0
+		                    }
+		                }
+		            }
+		        }
+		    });
+		</script>
+  </body>
+</html>

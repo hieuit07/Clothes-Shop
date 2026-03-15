@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+	
+	<head>
+	    <meta charset="UTF-8">
+	    <title>Male Fashion</title>
+	
+	    <!-- Google Font -->
+	    <link th:href="@{https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800;900&display=swap}"
+	          rel="stylesheet">
+	
+	    <!-- Css -->
+	    <th:block th:insert="~{customer/layout/css :: css}"></th:block>
+	    <style>
+			/* FLASH SALE STYLE */
+			
+			.flash-title {
+			    font-size: 28px;
+			    font-weight: bold;
+			    color: #ff3b3b;
+			    text-shadow: 0 0 10px rgba(255,0,0,0.3);
+			    animation: pulse 1.5s infinite;
+			}
+			
+			/* Card */
+			.flash-card {
+			    border-radius: 15px;
+			    overflow: hidden;
+			    transition: all 0.3s ease;
+			    position: relative;
+			}
+			
+			.flash-card:hover {
+			    transform: translateY(-8px) scale(1.02);
+			    box-shadow: 0 15px 40px rgba(255,0,0,0.3);
+			}
+			
+			/* Image */
+			.flash-card img {
+			    height: 220px;
+			    object-fit: cover;
+			}
+			
+			/* Price */
+			.old-price {
+			    text-decoration: line-through;
+			    color: #999;
+			    font-size: 14px;
+			}
+			
+			.new-price {
+			    font-size: 22px;
+			    font-weight: bold;
+			    color: #ff0000;
+			}
+			
+			/* Progress */
+			.progress {
+			    height: 8px;
+			    border-radius: 10px;
+			}
+			
+			/* Button */
+			.btn-flash {
+			    background: linear-gradient(45deg, #ff0000, #ff9900);
+			    border: none;
+			    color: white;
+			    font-weight: bold;
+			    transition: 0.3s;
+			}
+			
+			.btn-flash:hover {
+			    background: linear-gradient(45deg, #ff9900, #ff0000);
+			    transform: scale(1.05);
+			    box-shadow: 0 0 15px orange;
+			}
+			
+			/* Badge */
+			.flash-badge {
+			    position: absolute;
+			    top: 10px;
+			    left: 10px;
+			    background: red;
+			    color: white;
+			    padding: 5px 12px;
+			    border-radius: 20px;
+			    font-size: 12px;
+			    animation: blink 1s infinite;
+			}
+			
+			/* Animation */
+			@keyframes pulse {
+			    0% {transform: scale(1);}
+			    50% {transform: scale(1.05);}
+			    100% {transform: scale(1);}
+			}
+			
+			@keyframes blink {
+			    0% {opacity: 1;}
+			    50% {opacity: 0.6;}
+			    100% {opacity: 1;}
+			}
+			/* Countdown */
+			.countdown-box {
+			    background: linear-gradient(45deg, #000, #ff0000);
+			    color: white;
+			    font-weight: bold;
+			    border-radius: 8px;
+			    padding: 6px 10px;
+			    display: inline-block;
+			    margin-bottom: 8px;
+			    font-size: 14px;
+			    animation: glow 1.5s infinite;
+			}
+			
+			.expired {
+			    background: gray !important;
+			    animation: none !important;
+			}
+			
+			/* Warning */
+			@keyframes glow {
+			    0% {box-shadow: 0 0 5px red;}
+			    50% {box-shadow: 0 0 15px orange;}
+			    100% {box-shadow: 0 0 5px red;}
+			}
+			/* Discount percent */
+			.discount-badge {
+			    position: absolute;
+			    top: 10px;
+			    right: 10px;
+			
+			    background: linear-gradient(45deg, #ff0000, #ff9800);
+			    color: white;
+			
+			    font-weight: bold;
+			    font-size: 13px;
+			
+			    padding: 5px 10px;
+			    border-radius: 20px;
+			
+			    box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+			
+			    z-index: 10;
+			
+			    animation: pulseDiscount 1.5s infinite;
+			}
+			
+			/* Animation */
+			@keyframes pulseDiscount {
+			    0% { transform: scale(1); }
+			    50% { transform: scale(1.1); }
+			    100% { transform: scale(1); }
+			}
+		</style>
+	</head>
+	<body>
+	       <!-- Page Preloder -->
+	       
+           <div id="preloder">
+               <div class="loader"></div>
+           </div>
+           
+           <!-- Header Section Begin -->
+           <div th:replace="~{customer/layout/header :: header}"></div>
+           <!-- Header Section End -->
+           <div class="container mt-4">
+
+			    <!-- TITLE -->
+			    <h3 class="flash-title mb-4">
+			        ⚡ FLASH SALE - Giảm Giá Sốc
+			    </h3>
+			
+			    <!-- ALERT -->
+			    <div th:if="${success}" class="alert alert-success"
+			         th:text="${success}"></div>
+			
+			    <div th:if="${error}" class="alert alert-danger"
+			         th:text="${error}"></div>
+			
+			    <div class="row">
+			
+			        <!-- ITEM -->
+			        <div class="col-md-4 mb-4"
+			             th:each="s : ${sales}">
+			
+			            <div class="card shadow flash-card">
+			                <!-- Discount Badge -->
+							<div class="discount-badge"
+							     th:if="${s.originalPrice > s.salePrice}"
+							     th:text="'-' + ${((s.originalPrice - s.salePrice) * 100 / s.originalPrice)
+                                             .setScale(0, T(java.math.RoundingMode).HALF_UP)} + '%'  ">
+							</div>
+			                <!-- Badge -->
+			                <div class="flash-badge">
+			                    HOT 🔥
+			                </div>
+			                
+			
+			                <!-- Image -->
+			                <img th:src="${s.product.avatar}"
+			                     class="card-img-top">
+			
+			                <div class="card-body text-center">
+			
+			                    <!-- Name -->
+			                    <h5 class="fw-bold"
+			                        th:text="${s.product.name}">
+			                        Tên sản phẩm
+			                    </h5>
+			                    <input class="ProductCart"  type="hidden" th:value="${s.product.id}">
+			                    <!-- Price -->
+			                    <!-- COUNTDOWN -->
+
+			                    <div class="mb-2">
+			
+			                        <!-- Giá cũ -->
+			                        <div class="old-price">
+			                            <span class="old-price-value"  th:text="${#numbers.formatDecimal(s.originalPrice,0,'COMMA',0,'POINT')}"></span> ₫
+			                        </div>
+			
+			                        <!-- Giá mới -->
+			                        <div class="new-price">
+			                            <span th:text="${#numbers.formatDecimal(s.salePrice,0,'COMMA',0,'POINT')}"></span> ₫
+			                        </div>
+			
+			                    </div>
+			                    <div class="countdown-box"
+								     th:attr="data-end=${s.endTime}"
+								     id="countdown-[[${s.id}]]">
+								
+								    ⏰ Đang tải...
+								
+								</div>
+			                    <!-- Sold -->
+			                    <p class="mb-1 small text-muted">
+			                        Đã bán:
+			                        <span th:text="${s.sold}"></span> /
+			                        <span th:text="${s.quantity}"></span>
+			                    </p>
+			
+			                    <!-- Progress -->
+			                    <div class="progress mb-3">
+			
+			                        <div class="progress-bar bg-danger"
+			                             role="progressbar"
+			                             th:style="'width:' + (${s.sold} * 100 / ${s.quantity}) + '%'">
+			                        </div>
+			
+			                    </div>
+			
+			                    <!-- Button -->
+			                    <form th:action="@{/flash-sale/buy/{id}(id=${s.id})}"
+			                          method="post">
+			
+			                        <button class="btn btn-flash w-100">
+			                            ⚡ Mua ngay
+			                        </button>
+			
+			                    </form>
+			
+			                </div>
+			
+			            </div>
+			
+			        </div>
+			
+			    </div>
+			
+			</div>
+           
+           <!-- footer stater -->
+           <div th:replace="~{customer/layout/footer :: footer}"></div>
+           <!-- footer end -->
+           <!-- js -->
+           <div th:replace="~{customer/layout/js :: js}"></div>
+           <script>
+
+           function startCountdown() {
+
+        	    const countdowns = document.querySelectorAll('.countdown-box');
+
+        	    countdowns.forEach(box => {
+
+        	        const endTimeStr = box.dataset.end;
+
+        	        if (!endTimeStr) return;
+
+        	        const endTime = new Date(endTimeStr).getTime();
+
+        	        const cardBody = box.closest('.card-body');
+
+        	        const btn = cardBody.querySelector('button');
+
+        	        const productInput = cardBody.querySelector('.ProductCart');
+        	        const priceInput = cardBody.querySelector('.old-price-value');
+        	        let priceOldValue = priceInput.innerText;
+
+        	        let timer; // ⬅️ khai báo ngoài
+
+        	        function update() {
+
+        	            const now = new Date().getTime();
+        	            const diff = endTime - now;
+
+        	            if (diff <= 0) {
+
+        	                clearInterval(timer); // ⬅️ dừng ngay
+
+        	                box.innerHTML = "⛔ HẾT THỜI GIAN";
+        	                box.classList.add('expired');
+
+        	                if (!productInput || !priceInput) {
+        	                    console.error("Không tìm thấy input");
+        	                    return;
+        	                }
+
+        	                const productIdValue = productInput.value;
+
+        	                priceOldValue = priceOldValue.replaceAll(/[^0-9]/g, "");
+
+        	                console.log("Gửi API:", productIdValue, priceOldValue);
+
+        	                fetch('/cart/updatesaleproduct?productIdValue='
+        	                        + productIdValue +
+        	                        '&Oldprice=' + priceOldValue, {
+        	                    method: 'POST'
+        	                })
+        	                .then(res => res.json())
+        	                .then(data => {
+
+        	                    console.log("Response:", data);
+
+        	                    if (btn) {
+        	                        btn.disabled = true;
+        	                        btn.innerText = "Đã kết thúc";
+        	                        btn.classList.remove('btn-flash');
+        	                        btn.classList.add('btn-secondary');
+        	                    }
+
+        	                })
+        	                .catch(err => {
+        	                    console.error("Fetch lỗi:", err);
+        	                });
+
+        	                return;
+        	            }
+
+        	            const h = Math.floor(diff / (1000 * 60 * 60));
+        	            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        	            const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+        	            box.innerHTML = `⏰ Còn lại: ${h}h ${m}m ${s}s`;
+        	        }
+
+        	        update();
+        	        timer = setInterval(update, 1000);
+
+        	    });
+        	}
+
+        	document.addEventListener("DOMContentLoaded", startCountdown);
+			
+			</script>
+	</body>
+</html>

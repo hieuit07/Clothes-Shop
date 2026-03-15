@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Home Page</title>
+    <th:block th:insert="~{administrator/layout/css :: css}"></th:block>
+</head>
+
+<body>
+
+		<div class="layout">
+		
+		    <!-- ========== SIDEBAR ========== -->
+		    <aside class="sidebar">
+		        <div class="logo">
+		            <span class="logo-icon">◉</span>
+		            <span class="logo-text">Adminmart</span>
+		        </div>
+		
+		        <th:block th:replace="~{administrator/layout/sidebar :: sidebar}"></th:block>
+		    </aside>
+		
+		    <!-- ========== MAIN ========== -->
+		    <div class="main">
+		
+		        <!-- ===== TOPBAR ===== -->
+		        <th:block th:replace="~{administrator/layout/header :: header}"></th:block>
+		
+		        <!-- ===== CONTENT ===== -->
+		        <div class="page-wrapper">
+					<!-- ============================================================== -->
+					<!-- Bread crumb and right sidebar toggle -->
+					<!-- ============================================================== -->
+					<div class="page-breadcrumb">
+						<div class="row">
+							<div class="col-7 align-self-center">
+								<h2
+									class="page-title text-truncate text-dark font-weight-medium mb-1">List
+									Category</h2>
+							</div>
+						</div>
+					</div>
+					<!-- ============================================================== -->
+					<!-- End Bread crumb and right sidebar toggle -->
+					<!-- ============================================================== -->
+					<!-- ============================================================== -->
+					<!-- Container fluid  -->
+					<!-- ============================================================== -->
+					<div class="container-fluid">
+						<!-- ============================================================== -->
+						<!-- Start Page Content -->
+						<!-- ============================================================== -->
+						<!-- basic table -->
+						<div class="row">
+							<div class="col-12">
+								<div class="card">
+									<div class="card-body">
+										
+										<div class="table-responsive">
+		
+											<div class="row">
+												<div class="col-md-3">
+													<div class="form-group mb-4">
+														<a th:href="@{/staff/category/add}" role="button"
+															class="btn btn-primary" style="margin-bottom: 10px">New Category</a>
+													</div>
+												</div>
+		
+												<div class="col-md-9">
+													<div class="form-group mb-4">
+														<form method="get" th:action="@{/staff/category}" class="form-inline mb-3">
+															<input type="hidden" name="column" th:value="${column}">
+															<input type="hidden" name="direction" th:value="${direction}"> 
+															<input type="hidden" name="page" th:value="${currentPage}"> 
+															<div class="form-group mr-2">
+																<select name="size" class="form-control" onchange="this.form.submit()">
+																	<option th:value="3" th:selected="${pageSize==3}">3</option>
+																	<option th:value="5" th:selected="${pageSize==5}">5</option>
+																	<option th:value="7" th:selected="${pageSize==7}">7</option>
+																	<option th:value="11" th:selected="${pageSize==11}">11</option>
+																</select>
+															</div>
+															<div class="form-group mr-2">
+																<input type="text" class="form-control" name="name"
+																	placeholder="Search name..." th:value="${name}">
+															</div>
+		
+															<div class="form-group mr-2">
+																<input type="date" class="form-control" name="fromDate"
+																	th:value="${fromDate != null ? #temporals.format(fromDate, 'yyyy-MM-dd') : ''}">
+															</div>
+		
+															<div class="form-group mr-2">
+																<input type="date" class="form-control" name="toDate"
+																	th:value="${toDate != null ? #temporals.format(toDate, 'yyyy-MM-dd') : ''}">
+															</div>
+		
+															<button type="submit" class="btn btn-primary">Search</button>
+		
+															<a class="btn btn-outline-secondary ml-2"
+																th:href="@{/staff/category}">Reset</a>
+														</form>
+													</div>
+												</div>
+											</div>
+		
+											<table class="table">
+												<thead>
+													<tr>
+														<th scope="col">No.</th>
+		
+														<th scope="col">
+															<a th:href="@{/staff/category(
+															        page=${currentPage},
+																	size=${pageSize},
+																	column='id',
+																	direction=${direction == 'asc' ? 'desc' : 'asc'})}">ID</a>
+															<small th:if="${column=='id'}"
+																	th:text="|(${direction ?: 'ASC'})|">
+															</small>
+														</th>
+		
+														<th scope="col">
+															<a th:href="@{/staff/category(
+															        page=${currentPage},
+																	size=${pageSize},
+																	column='parentCategory.name',
+																	direction=${direction == 'asc' ? 'desc' : 'asc'})}">Parent Category</a>
+															<small th:if="${column=='parentCategory.name'}"
+																	th:text="|(${direction ?: 'ASC'})|">
+															</small>
+														</th>
+		
+														<th scope="col">
+															<a th:href="@{/staff/category(
+															        page=${currentPage},
+																	size=${pageSize},
+																	column='name',
+																	direction=${direction == 'asc' ? 'desc' : 'asc'})}">Name</a>
+															<small th:if="${column=='name'}"
+																	th:text="|(${direction ?: 'ASC'})|">
+															</small>
+														</th>
+		
+														<th scope="col">Create by</th>
+														<th scope="col">Update by</th>
+		
+														<th scope="col">
+															<a th:href="@{/staff/category(
+															        page=${currentPage},
+																	size=${pageSize},
+																	column='createDate',
+																	direction=${direction == 'asc' ? 'desc' : 'asc'})}">Create date</a>
+															<small th:if="${column=='createDate'}"
+																	th:text="|(${direction ?: 'ASC'})|">
+															</small>
+														</th>
+		
+														<th scope="col">Update date</th>
+														<th scope="col">Status</th>
+														<th scope="col">Description</th>
+														<th scope="col">Actions</th>
+													</tr>
+												</thead>
+												<tbody>
+		
+													<tr th:each="category, loop : ${categories}">
+														<td scope="col" th:text="${loop.index + 1}"></td>
+														<td scope="col" th:text="${category.id}"></td>
+														<!-- th:if="${category.parentCategory != null}" -->
+														<td scope="col"
+															th:text="${category.parentCategory != null ? 
+																category.parentCategory.name : 'Super category'}"></td>
+		
+														<td scope="col" th:text="${category.name}"></td>
+														<td scope="col"
+															th:if="${category.createBy != null}"
+															th:text="${category.createBy.username}"></td>
+														<td th:unless="${category.createBy != null}"></td>
+														<td scope="col"
+															th:if="${category.updateBy != null}"
+															th:text="${category.updateBy.username}"></td>
+														<td th:unless="${category.updateBy != null}"></td>
+														<td scope="col" th:if="${category.createDate != null}"
+															th:text="${#temporals.format(category.createDate, 'dd-MM-yyyy')}"></td>
+														<td th:unless="${category.createDate != null}"></td>
+														<td scope="col" th:if="${category.updateDate != null}"
+															th:text="${#temporals.format(category.updateDate, 'dd-MM-yyyy')}"></td>
+														<td th:unless="${category.updateDate != null}"></td>
+														<td scope="col"><span
+															th:text="${category.status} ? 'Active' : 'Inactive'"></span></td>
+														<td scope="col" th:text="${category.description}"></td>
+														<td scope="col" style="white-space: nowrap"><a
+															th:href="@{/staff/category/edit(id=${category.id})}"
+															role="button" class="btn btn-primary btn-sm">Edit</a> <a
+															th:href="@{/staff/category/delete(id=${category.id})}"
+															role="button" class="btn btn-danger btn-sm"
+															onclick="return confirm('Are you sure?')" style="text-decoration: none;padding: 8px;color: white">Delete</a></td>
+													</tr>
+												</tbody>
+												<tfoot>
+													<tr>
+														<th scope="col">No.</th>
+														<th scope="col">Id</th>
+														<th scope="col">Name</th>
+														<th scope="col">Create by</th>
+														<th scope="col">Update by</th>
+														<th scope="col">Create date</th>
+														<th scope="col">Update date</th>
+														<th scope="col">Status</th>
+														<th scope="col">Description</th>
+														<th scope="col">Actions</th>
+													</tr>
+												</tfoot>
+											</table>
+		
+											<div class="row">
+												<div class="col-md-6">
+													<div class="form-group mb-4">
+														<a th:href="@{/staff/category/add}" role="button"
+															class="btn btn-primary" style="margin-top: 10px">New Category</a>
+													</div>
+												</div>
+		
+												<div class="col-md-6">
+													<ul class="pagination float-right">
+														<!-- Previous -->
+														<li class="page-item"
+															th:classappend="${categoriesPage.first} ? ' disabled' : ''">
+															<a class="page-link" th:href="@{/staff/category(
+																page=${currentPage-1}, 
+																size=${pageSize},
+																column=${column},
+																direction=${direction},
+																name=${name},
+																fromDate=${fromDate != null ? #temporals.format(fromDate, 'yyyy-MM-dd') : null},
+																toDate=${toDate != null ? #temporals.format(toDate, 'yyyy-MM-dd') : null})}">Previous
+															</a>
+														</li>
+														
+														<!-- Page numbers --> 
+														<li class="page-item"
+															th:each="i : ${#numbers.sequence(0, categoriesPage.totalPages-1)}"
+															th:classappend="${i}==${currentPage} ? ' active' : ''">
+															<a class="page-link" th:text="${i+1}" 
+																th:href="@{/staff/category(
+																page=${i}, 
+																size=${pageSize},
+																column=${column},
+																direction=${direction},
+																name=${name},
+																fromDate=${fromDate != null ? #temporals.format(fromDate, 'yyyy-MM-dd') : null},
+																toDate=${toDate != null ? #temporals.format(toDate, 'yyyy-MM-dd') : null})}">
+															</a>
+														</li>
+													
+														<!-- Next -->
+														<li class="page-item"
+															th:classappend="${categoriesPage.last} ? ' disabled' : ''">
+															<a class="page-link"
+																th:href="@{/staff/category(
+																	page=${currentPage+1}, 
+																	size=${pageSize},
+																	column=${column},
+																	direction=${direction},
+																	name=${name},
+																	fromDate=${fromDate != null ? #temporals.format(fromDate, 'yyyy-MM-dd') : null},
+																	toDate=${toDate != null ? #temporals.format(toDate, 'yyyy-MM-dd') : null})}">Next
+															</a>
+														</li> 
+													
+													</ul>
+												</div> 
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<!-- ============================================================== -->
+					<!-- End Container fluid  -->
+					<!-- ============================================================== -->
+					<!-- ============================================================== -->
+					<!-- footer -->
+					<!-- ============================================================== -->
+
+					<!-- ============================================================== -->
+					<!-- End footer -->
+					<!-- ============================================================== -->
+				</div>
+		    </div>
+		</div>
+
+</body>
+</html>

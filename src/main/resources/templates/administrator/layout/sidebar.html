@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<div th:fragment="sidebar">
+
+    <div class="menu">
+
+        <!-- ADMIN -->
+        <div class="menu-title"
+             sec:authorize="hasRole('ADMIN')">
+            SYSTEM ADMINISTRATION
+        </div>
+
+        <a class="menu-item"
+           th:href="@{/admin/home}"
+           sec:authorize="hasRole('ADMIN')">
+            🏠 Admin Home Page
+        </a>
+
+        <a class="menu-item"
+           th:href="@{/staff/category}"
+           sec:authorize="hasRole('STAFF')">
+            📁 Categories
+        </a>
+
+        <a class="menu-item"
+           th:href="@{/admin/user}"
+           sec:authorize="hasRole('ADMIN')">
+            👤 Users
+        </a>
+
+        <a class="menu-item"
+           th:href="@{/admin/role}"
+           sec:authorize="hasRole('ADMIN')">
+            🔐 Roles
+        </a>
+
+        <a class="menu-item"
+           th:href="@{/staff/order}"
+           sec:authorize="hasRole('STAFF')">
+            🧾 Orders
+        </a>
+        <a class="menu-item"
+           th:href="@{/staff/flash-sale}"
+           sec:authorize="hasRole('STAFF')">
+            ⚡ Flash Sale
+        </a>
+
+        <!-- STAFF -->
+        <a class="menu-item"
+           th:href="@{/staff/product}"
+           sec:authorize="hasRole('STAFF')">
+            📦 Products
+        </a>
+        <a class="menu-item"
+           th:href="@{/staff/contact}"
+           sec:authorize="hasRole('STAFF')">
+            📞 Contact
+        </a>
+        <a class="menu-item"
+           th:href="@{/staff/comment}"
+           sec:authorize="hasRole('STAFF')">
+            💬 Comment
+        </a>
+
+        <!-- AUTH -->
+        <div class="menu-title">
+            AUTHENTICATION
+        </div>
+
+        <!-- Chưa login -->
+        <a class="menu-item"
+           th:href="@{/login}"
+           sec:authorize="!isAuthenticated()">
+            🔑 Login
+        </a>
+
+        <a class="menu-item"
+           th:href="@{/register}"
+           sec:authorize="!isAuthenticated()">
+            📝 Register
+        </a>
+
+        <!-- Đã login -->
+        <a class="menu-item"
+           th:href="@{/logout}"
+           sec:authorize="isAuthenticated()">
+            🚪 Logout
+        </a>
+
+    </div>
+
+</div>
+</html>

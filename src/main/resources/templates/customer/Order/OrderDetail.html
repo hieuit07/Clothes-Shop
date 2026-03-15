@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Chi tiết đơn hàng</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <th:block th:insert="~{customer/layout/css :: css}"></th:block>
+    <style>
+        
+
+        .order-wrapper {
+            max-width: 900px;
+            margin: 40px auto;
+        }
+
+        .order-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 25px 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+            margin-bottom: 25px;
+            animation: fadeUp .6s ease;
+        }
+
+        .order-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+
+        .badge-status {
+            font-size: 14px;
+            padding: 6px 14px;
+            border-radius: 20px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        .info-row span {
+            font-weight: 600;
+        }
+
+        .table th {
+            background: #f8f9fa;
+            font-weight: 600;
+        }
+
+        .total-row {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2e7d32;
+        }
+
+        .btn-back {
+            border-radius: 30px;
+            padding: 10px 24px;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* ================= TIMELINE TRACKING ================= */
+
+		.tracking-timeline {
+		    position: relative;
+		    padding-left: 40px;
+		}
+		
+		.tracking-timeline::before {
+		    content: '';
+		    position: absolute;
+		    left: 16px;
+		    top: 0;
+		    bottom: 0;
+		    width: 3px;
+		    background: linear-gradient(to bottom, #0d6efd, #198754);
+		    border-radius: 2px;
+		}
+		
+		/* Item */
+		.tracking-item {
+		    display: flex;
+		    gap: 15px;
+		    margin-bottom: 30px;
+		    opacity: 0;
+		    transform: translateY(20px);
+		    animation: slideUp 0.6s ease forwards;
+		}
+		
+		/* Delay animation */
+		.tracking-item:nth-child(1) { animation-delay: 0.1s; }
+		.tracking-item:nth-child(2) { animation-delay: 0.2s; }
+		.tracking-item:nth-child(3) { animation-delay: 0.3s; }
+		.tracking-item:nth-child(4) { animation-delay: 0.4s; }
+		
+		/* Icon */
+		.tracking-icon {
+		    width: 34px;
+		    height: 34px;
+		    background: #adb5bd;
+		    border-radius: 50%;
+		    display: flex;
+		    align-items: center;
+		    justify-content: center;
+		    color: #fff;
+		    z-index: 2;
+		    flex-shrink: 0;
+		}
+		
+		/* Active step */
+		.tracking-item.active .tracking-icon {
+		    background: #198754;
+		    box-shadow: 0 0 0 6px rgba(25,135,84,0.2);
+		}
+		
+		/* Content */
+		.tracking-content {
+		    background: #f8f9fa;
+		    padding: 12px 16px;
+		    border-radius: 10px;
+		    width: 100%;
+		    transition: 0.3s;
+		}
+		
+		.tracking-content:hover {
+		    background: #ffffff;
+		    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+		}
+		
+		/* Title */
+		.tracking-title {
+		    font-weight: 600;
+		    font-size: 15px;
+		    color: #212529;
+		}
+		
+		/* Time */
+		.tracking-time {
+		    font-size: 13px;
+		    color: #6c757d;
+		    margin: 2px 0 5px;
+		}
+		
+		/* Note */
+		.tracking-note {
+		    font-size: 14px;
+		    color: #495057;
+		}
+		
+		/* Animation */
+		@keyframes slideUp {
+		    to {
+		        opacity: 1;
+		        transform: translateY(0);
+		    }
+		}
+		/* btn-success */
+		.toast-success {
+			    position: fixed;
+			    top: 20px;
+			    right: 20px;
+			    z-index: 9999;
+			    min-width: 300px;
+			    animation: slideIn 0.4s ease;
+			}
+			
+			@keyframes slideIn {
+			    from {
+			        opacity: 0;
+			        transform: translateX(50px);
+			    }
+			    to {
+			        opacity: 1;
+			        transform: translateX(0);
+			    }
+			}
+			.toast-success{
+			    position: fixed;
+			    top: 20px;
+			    right: 20px;
+			    background: #28a745;
+			    color: #fff;
+			    padding: 12px 20px;
+			    border-radius: 8px;
+			    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+			    z-index: 9999;
+			    font-weight: 500;
+			
+			    transform: translateX(120%);
+			    opacity: 0;
+			    transition: all 0.5s ease;
+			}
+			
+			.toast-success.show{
+			    transform: translateX(0);
+			    opacity: 1;
+			}
+			
+			.toast-success.hide{
+			    transform: translateX(120%);
+			    opacity: 0;
+			}
+			#btnDelete {
+			    border-radius: 45px;
+			    padding: 10px 20px;
+			}
+    </style>
+</head>
+<body>
+  <!-- Page Preloder -->
+	       
+           <div id="preloder">
+               <div class="loader"></div>
+           </div> 
+           <div th:if="${success}"
+			    class="alert alert-success alert-dismissible fade show toast-success"
+				role="alert">
+				<span th:text="${success}"></span>
+		   </div>
+           
+           <!-- Header Section Begin -->
+        <div th:replace="~{customer/layout/header :: header}"></div>
+  <div class="order-wrapper">
+
+    <!-- HEADER -->
+	    <div class="order-card">
+	        <div class="d-flex justify-content-between align-items-center">
+	            <div>
+	                <div class="order-title">
+	                    <i class="fa-solid fa-receipt me-1"></i>
+	                    Đơn hàng <span th:text="${saleorder.code}">DH001</span>
+	                </div>
+	                <div class="text-muted">
+	                    Ngày tạo:
+	                    <span th:text="${#temporals.format(saleorder.createDate,'dd/MM/yyyy')}">
+	                        01/01/2026
+	                    </span>
+	                </div>
+	            </div>
+	
+	            <span class="badge badge-status bg-success"
+	                  th:text="${saleorder.orderstatus.name}">
+	                Hoàn thành
+	            </span>
+	        </div>
+	    </div>
+	
+	    <!-- THÔNG TIN KHÁCH HÀNG -->
+	    <div class="order-card">
+	        <h6 class="fw-bold mb-3">
+	            <i class="fa-solid fa-user me-1"></i> Thông tin khách hàng
+	        </h6>
+	
+	        <div class="info-row">
+	            <div>Họ tên</div>
+	            <span th:text="${saleorder.customerName}">Nguyễn Văn A</span>
+	        </div>
+	        <div class="info-row">
+	            <div>SĐT</div>
+	            <span th:text="${saleorder.customerMobile}">0123456789</span>
+	        </div>
+	        <div class="info-row">
+	            <div>Email</div>
+	            <span th:text="${saleorder.customerEmail}">abc@gmail.com</span>
+	        </div>
+	        <div class="info-row">
+	            <div>Địa chỉ</div>
+	            <span th:text="${saleorder.customerAddress}">Hà Nội</span>
+	        </div>
+	    </div>
+	
+	    <!-- DANH SÁCH SẢN PHẨM -->
+	    <div class="order-card">
+	        <h6 class="fw-bold mb-3">
+	            <i class="fa-solid fa-box me-1"></i> Sản phẩm đã đặt
+	        </h6>
+	
+	        <div class="table-responsive">
+	            <table class="table align-middle">
+	                <thead>
+	                <tr>
+	                    <th>#</th>
+	                    <th>Tên sản phẩm</th>
+	                    <th>Số lượng</th>
+	                    <th>Đơn giá</th>
+	                    <th>Thành tiền</th>
+	                </tr>
+	                </thead>
+	                <tbody>
+	                <tr th:each="item,stat : ${productOrder}">
+	                    <td th:text="${stat.index + 1}">1</td>
+	                    <td th:text="${item.name}">Áo thun</td>
+	                    <td th:text="${item.quantity}">2</td>
+	                    <td th:text="${#numbers.formatDecimal(item.price,0,'COMMA',0,'POINT')} + ' ₫'">
+	                        200.000 ₫
+	                    </td>
+	                    <td th:text="${#numbers.formatDecimal(item.price * item.quantity,0,'COMMA',0,'POINT')} + ' ₫'">
+	                        400.000 ₫
+	                    </td>
+	                </tr>
+	                </tbody>
+	            </table>
+	        </div>
+	    </div>
+	
+	    <!-- THANH TOÁN -->
+	    <div class="order-card">
+	        <div class="info-row">
+	            <div>Phương thức thanh toán</div>
+	            <span th:text="${saleorder.paymentMethod}">VNPay</span>
+	        </div>
+	
+	        <div class="info-row total-row">
+	            <div>Tổng thanh toán</div>
+	            <span th:text="${#numbers.formatDecimal(saleorder.total,0,'COMMA',0,'POINT')} + ' ₫'">
+	                1.200.000 ₫
+	            </span>
+	        </div>
+	    </div>
+	    <div class="order-card mt-4">
+
+		    <h6 class="fw-bold mb-4">
+		        <i class="fa-solid fa-truck-fast me-1"></i>
+		        Trạng thái đơn hàng
+		    </h6>
+
+		    <div class="tracking-timeline">
+		
+		        <div class="tracking-item"
+		             th:each="h,stat : ${orderStatusHistory}"
+		             th:classappend="${stat.last} ? ' active' : ''">
+		
+		            <div class="tracking-icon">
+		                <i class="fa-solid fa-circle-check"></i>
+		            </div>
+		
+		            <div class="tracking-content">
+		
+		                <div class="tracking-title"
+		                     th:text="${h.name}">
+		                    Đang giao hàng
+		                </div>
+		
+		                <div class="tracking-time"
+		                     th:text="${#temporals.format(h.createDate,'dd/MM/yyyy HH:mm')}">
+		                    21/01/2026 09:30
+		                </div>
+		
+		                <div class="tracking-note"
+		                     th:if="${h.note}"
+		                     th:text="${h.note}">
+		                    Đơn hàng đã rời kho Hà Nội
+		                </div>
+		
+		            </div>
+		        </div>
+		
+		    </div>
+        </div>
+	
+	    <!-- ACTION -->
+	    <!-- ACTION -->
+		<div class="text-center mt-4">
+		
+		    <!-- Nút Hủy Đơn -->
+		    <button class="btn btn-danger me-2 " id="btnDelete"
+		            th:if="${currentStatus == 'Chờ xác nhận'}"
+		            onclick="cancelOrder()" th:data-id="${saleorder.id}">
+		
+		        <i class="fa-solid fa-xmark me-1"></i>
+		        Hủy đơn hàng
+		    </button>
+		
+		    <!-- Back -->
+		    <a th:href="@{/user/orders}"
+		       class="btn btn-outline-secondary btn-back">
+		
+		        <i class="fa-solid fa-arrow-left me-1"></i>
+		        Quay lại danh sách đơn hàng
+		    </a>
+		
+		</div>
+	
+	</div>
+	
+	<!-- footer stater -->
+           <div th:replace="~{customer/layout/footer :: footer}"></div>
+           <!-- footer end -->
+           <!-- js -->
+           <div th:replace="~{customer/layout/js :: js}"></div>
+           <script th:src="@{https://cdn.jsdelivr.net/npm/sweetalert2@11}"></script>
+	<script type="text/javascript">
+			function cancelOrder() {
+		
+			    if (!confirm("Bạn có chắc chắn muốn hủy đơn hàng này?")) {
+			        return;
+			    }
+		        var btn_delete= document.getElementById("btnDelete");
+			    fetch('/user/order/cancel?orderId=' + btn_delete.dataset.id, {
+			        method: 'POST',
+			    })
+			    .then(res => res.json())
+			    .then(data => {
+		
+			        if (data.success) {
+			        	Swal.fire({
+					        icon: 'success',
+					        title: 'Hủy thành công!',
+					        text: data.message,
+					        confirmButtonText: 'OK'
+					    }).then(() => {
+					    	window.location.href = "[[@{/user/orders}]]";
+		                });
+			        	
+			        } else {
+			        	Swal.fire({
+			        	    icon: 'error',
+			        	    title: 'Hủy thất bại!',
+			        	    text: data.message,
+			        	    confirmButtonText: 'Thử lại'
+			        	});
+			        }
+		
+			    });
+		
+			}
+	</script>
+
+</body>
+</html>

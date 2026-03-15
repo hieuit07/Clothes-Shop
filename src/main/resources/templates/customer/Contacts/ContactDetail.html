@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Home Page</title>
+    <th:block th:insert="~{administrator/layout/css :: css}"></th:block>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+
+<body>
+
+		<div class="layout">
+		
+		    <!-- ========== SIDEBAR ========== -->
+		    <aside class="sidebar">
+		        <div class="logo">
+		            <span class="logo-icon">◉</span>
+		            <span class="logo-text">Adminmart</span>
+		        </div>
+		
+		        <th:block th:replace="~{administrator/layout/sidebar :: sidebar}"></th:block>
+		    </aside>
+		
+		    <!-- ========== MAIN ========== -->
+		    <div class="main">
+		
+		        <!-- ===== TOPBAR ===== -->
+		        <th:block th:replace="~{administrator/layout/header :: header}"></th:block>
+		
+		        <!-- ===== CONTENT ===== -->
+		        <div class="page-wrapper">
+					<!-- ============================================================== -->
+					<!-- Bread crumb and right sidebar toggle -->
+					<!-- ============================================================== -->
+					
+					<!-- ============================================================== -->
+					<!-- End Bread crumb and right sidebar toggle -->
+					<!-- ============================================================== -->
+					<!-- ============================================================== -->
+					<!-- Container fluid  -->
+					<!-- ============================================================== -->
+					<div class="container py-5">
+
+					    <h3 class="mb-4 text-primary">Chi tiết liên hệ</h3>
+					
+					    <div class="card shadow p-4">
+					
+					        <p><b>Họ tên:</b> <span th:text="${contact.name}"></span></p>
+					
+					        <p><b>Email:</b> <span th:text="${contact.email}"></span></p>
+					
+					        <p><b>Tiêu đề:</b> <span th:text="${contact.subject}"></span></p>
+					
+					        <p><b>Ngày gửi:</b>
+					            <span th:text="${#temporals.format(contact.createDate,'dd/MM/yyyy HH:mm')}"></span>
+					        </p>
+					
+					        <hr>
+					
+					        <p><b>Nội dung:</b></p>
+					
+					        <p th:text="${contact.message}"></p>
+					
+					        <a href="/staff/contact" style="text-decoration: none;background-color: blue;color: white;" 
+					           class="btn  mt3">
+					            Quay lại
+					        </a>
+					
+					    </div>
+					
+					</div>
+					
+					<!-- ============================================================== -->
+					<!-- End Container fluid  -->
+					<!-- ============================================================== -->
+					<!-- ============================================================== -->
+					<!-- footer -->
+					<!-- ============================================================== -->
+
+					<!-- ============================================================== -->
+					<!-- End footer -->
+					<!-- ============================================================== -->
+				</div>
+		    </div>
+		</div>
+
+</body>
+</html>

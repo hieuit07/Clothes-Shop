@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Home Page</title>
+    <th:block th:insert="~{administrator/layout/css :: css}"></th:block>
+</head>
+
+<body>
+
+		<div class="layout">
+		
+		    <!-- ========== SIDEBAR ========== -->
+		    <aside class="sidebar">
+		        <div class="logo">
+		            <span class="logo-icon">◉</span>
+		            <span class="logo-text">Adminmart</span>
+		        </div>
+		
+		        <th:block th:replace="~{administrator/layout/sidebar :: sidebar}"></th:block>
+		    </aside>
+		
+		    <!-- ========== MAIN ========== -->
+		    <div class="main">
+		
+		        <!-- ===== TOPBAR ===== -->
+		        <th:block th:replace="~{administrator/layout/header :: header}"></th:block>
+		
+		        <!-- ===== CONTENT ===== -->
+		        <div class="page-wrapper">
+					<!-- ============================================================== -->
+					<!-- Bread crumb and right sidebar toggle -->
+					<!-- ============================================================== -->
+					<div class="page-breadcrumb">
+						<div class="row">
+							<div class="col-7 align-self-center">
+								<h2
+									class="page-title text-truncate text-dark font-weight-medium mb-1">List
+									User</h2>
+							</div>
+						</div>
+					</div>
+					<!-- ============================================================== -->
+					<!-- End Bread crumb and right sidebar toggle -->
+					<!-- ============================================================== -->
+					<!-- ============================================================== -->
+					<!-- Container fluid  -->
+					<!-- ============================================================== -->
+					<div class="container-fluid">
+						<div class="container mt-4">
+						    <div class="card shadow-sm">
+						        
+						        <div class="card-body">
+						            <div class="table-responsive">
+						                <div class="col-md-3">
+													<div class="form-group mb-4">
+														<a th:href="@{/admin/user/add}" role="button"
+															class="btn btn-primary">New User</a>
+													</div>
+									    </div>
+						                <table class="table table-bordered table-hover align-middle text-center">
+						                    <thead class="table-dark">
+						                        <tr>
+						                            <th>Username</th>
+						                            <th>Họ</th>
+						                            <th>Tên</th>
+						                            <th>Email</th>
+						                            <th>SĐT</th>
+						                            <th>Địa chỉ</th>
+						                            <th>Avatar</th>
+						                            <th>Ngày tạo</th>
+						                            <th>Ngày cập nhật</th>
+						                            <th>Trạng thái</th>
+						                            <th>Role</th>
+						                            <th>Actions</th>
+						                        </tr>
+						                    </thead>
+						
+						                    <tbody>
+						                        <tr th:each="user : ${listUsers}">
+						                            <td th:text="${user.username}"></td>
+						                            <td th:text="${user.firstname}"></td>
+						                            <td th:text="${user.lastname}"></td>
+						                            <td th:text="${user.email}"></td>
+						                            <td th:text="${user.mobile}"></td>
+						                            <td th:text="${user.address}"></td>
+						
+						                            <!-- Avatar -->
+						                            <td>
+						                                <img th:if="${user.avatar != null}"
+						                                     th:src="@{'/UploadFiles/' + ${user.avatar}}"
+						                                     class="rounded-circle border"
+						                                     width="45" height="45"/>
+						                                <span th:if="${user.avatar == null}" class="text-muted">No avatar</span>
+						                            </td>
+						
+						                            <td th:text="${user.createDate}"></td>
+						                            <td th:text="${user.updateDate}"></td>
+						
+						                            <!-- Status -->
+						                            <td>
+						                                <span th:if="${user.status}" class="badge bg-success">
+						                                    Active
+						                                </span>
+						                                <span th:unless="${user.status}" class="badge bg-danger">
+						                                    Inactive
+						                                </span>
+						                            </td>
+						
+						                            <!-- Roles -->
+						                            <td>
+						                                <span th:each="role, iter : ${user.roles}">
+						                                    <span class="badge bg-info text-dark"
+						                                          th:text="${role.name}"></span>
+						                                    <span th:if="${!iter.last}"></span>
+						                                </span>
+						                            </td>
+						                            <td style="white-space: nowrap"><a
+															th:href="@{/admin/user/edit(id=${user.id})}"
+															role="button" class="btn btn-primary btn-sm">Edit</a> 
+															<a th:href="@{/admin/user/delete(id=${user.id})}"
+															role="button" class="btn btn-danger btn-sm"
+															onclick="return confirm('Are you sure?')">Delete</a>
+													</td>
+						                        </tr>
+						                    </tbody>
+						                </table>
+						            </div>
+				               </div>
+		                  </div>
+		             </div>	
+			    </div>
+					<!-- ============================================================== -->
+					<!-- End Container fluid  -->
+					<!-- ============================================================== -->
+					<!-- ============================================================== -->
+					<!-- footer -->
+					<!-- ============================================================== -->
+
+					<!-- ============================================================== -->
+					<!-- End footer -->
+					<!-- ============================================================== -->
+				</div>
+		    </div>
+		</div>
+
+</body>
+</html>

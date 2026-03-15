@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+	
+	<head>
+	    <meta charset="UTF-8">
+	    <title>Male Fashion</title>
+	
+	    <!-- Google Font -->
+	    <link th:href="@{https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800;900&display=swap}"
+	          rel="stylesheet">
+	
+	    <!-- Css -->
+	    <th:block th:insert="~{customer/layout/css :: css}"></th:block>
+	    <style>
+	       .toast-success {
+			    position: fixed;
+			    top: 20px;
+			    right: 20px;
+			    z-index: 9999;
+			    min-width: 300px;
+			    animation: slideIn 0.4s ease;
+			}
+			
+			@keyframes slideIn {
+			    from {
+			        opacity: 0;
+			        transform: translateX(50px);
+			    }
+			    to {
+			        opacity: 1;
+			        transform: translateX(0);
+			    }
+			}
+			.toast-success{
+			    position: fixed;
+			    top: 20px;
+			    right: 20px;
+			    background: #28a745;
+			    color: #fff;
+			    padding: 12px 20px;
+			    border-radius: 8px;
+			    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+			    z-index: 9999;
+			    font-weight: 500;
+			
+			    transform: translateX(120%);
+			    opacity: 0;
+			    transition: all 0.5s ease;
+			}
+			
+			.toast-success.show{
+			    transform: translateX(0);
+			    opacity: 1;
+			}
+			
+			.toast-success.hide{
+			    transform: translateX(120%);
+			    opacity: 0;
+			}
+			/* Address Box */
+			.address-box{
+			    background:#f9fafb;
+			    border-radius:12px;
+			    padding:20px;
+			    margin-bottom:20px;
+			    box-shadow:0 4px 10px rgba(0,0,0,0.08);
+			    animation: fadeUp .6s ease;
+			}
+			
+			.address-box h5{
+			    font-weight:700;
+			    margin-bottom:15px;
+			}
+			
+			.address-box .form-control{
+			    border-radius:8px;
+			    transition:.3s;
+			}
+			
+			.address-box .form-control:focus{
+			    border-color:#0d6efd;
+			    box-shadow:0 0 0 .15rem rgba(13,110,253,.25);
+			}
+			
+			@keyframes fadeUp{
+			    from{
+			        opacity:0;
+			        transform:translateY(20px);
+			    }
+			    to{
+			        opacity:1;
+			        transform:translateY(0);
+			    }
+			}
+						
+	    </style>
+	</head>
+	<body>
+	       <!-- Page Preloder -->
+	       
+           <div id="preloder">
+               <div class="loader"></div>
+           </div>
+           
+           <!-- Header Section Begin -->
+           <div th:replace="~{customer/layout/header :: header}"></div>
+           <!-- Header Section End -->
+           <div th:if="${success}"
+			    class="alert alert-success alert-dismissible fade show toast-success"
+				role="alert">
+				<span th:text="${success}"></span>
+		   </div>
+           <section class="shop-details">
+
+                <!-- PRODUCT IMAGE -->
+			    <div class="product__details__pic">
+			        <div class="container">
+			
+			            <!-- Breadcrumb -->
+			            <div class="row">
+			                <div class="col-lg-12">
+			                    <div class="product__details__breadcrumb">
+			                        <a th:href="@{/home}">Home</a>
+			                        <a th:href="@{/shop/products}">Shop</a>
+			                        <span th:text="${product.name}">Product Details</span>
+			                    </div>
+			                </div>
+			            </div>
+			
+			            <div class="row">
+			
+			                <!-- Thumbnail -->
+			                  
+			                <div class="col-lg-3 col-md-3">
+			                    <ul class="nav nav-tabs" role="tablist">
+			                        <li class="nav-item"
+			                            th:each="img,iter : ${product.productImages}" style="margin-top: 40px">
+			                            <a class="nav-link"
+			                               th:classappend="${iter.index == 0} ? 'active'"
+			                               data-toggle="tab"
+			                               th:href="'#tab-' + ${iter.index}">
+			                                <span class="product__thumb__pic set-bg"
+			                                     th:attr="data-setbg=@{/UploadFiles/{img}(img=${img.path})}">
+			                                </span>
+			                            </a>
+			                        </li>
+			                    </ul>
+			                </div>
+			               
+			                <!-- Main Image -->
+			                 
+			                <div class="col-lg-6 col-md-9">
+			                    <div class="tab-content">
+			                        <div class="tab-pane fade"
+			                             th:each="img,iter : ${product.productImages}"
+			                             th:id="'tab-' + ${iter.index}"
+			                             th:classappend="${iter.index == 0} ? 'show active'">
+			                            <div class="product__details__pic__item">
+			                                <img th:src="@{/UploadFiles/{img}(img=${img.path})}" alt="">
+			                            </div>
+			                        </div>
+			                    </div>
+			                </div>
+			                
+			            </div>
+			        </div>
+			    </div>
+
+                <!-- PRODUCT CONTENT -->
+			    <div class="product__details__content">
+			        <div class="container">
+			            <div class="row d-flex justify-content-center">
+			                <div class="col-lg-8">
+			                    <div class="product__details__text">
+			
+			                        <h4 th:text="${product.name}">Product name</h4>
+			                        <!--  
+			                        <div class="rating">
+			                            <i class="fa fa-star" th:each="i : ${#numbers.sequence(1,5)}"></i>
+			                            <span> - <span th:text="${product.reviewCount}">0</span> Reviews</span>
+			                        </div>
+			                        -->
+			                        <h3>
+				                        <span th:if="${product.saleprice != null && product.saleprice != 0}" th:text="${#numbers.formatDecimal(product.saleprice,0,'COMMA',0,'POINT')} +' ₫'">
+				                             
+				                        </span>
+				                        <span th:if="${product.saleprice != null && product.saleprice != 0}" th:text="${#numbers.formatDecimal(product.price,0,'COMMA',0,'POINT')} + ' ₫'" 
+				                          th:classappend="sale"></span>
+			                        </h3>
+			                        <h3>
+			                            <span th:if="${product.saleprice == 0 || product.saleprice == null }" th:text="${#numbers.formatDecimal(product.price,0,'COMMA',0,'POINT')} + ' ₫'"></span>
+			                        </h3>
+			                        
+			
+			                        <p th:text="${product.shortDescription}"></p>
+			
+			                        <!-- SIZE -->
+			                        <div class="product__details__option">
+			                            <div class="product__details__option__size">
+			                                <span>Size:</span>
+			                                <label >
+			                                    <span th:text="${product.size}"></span>
+			                                </label>
+			                            </div>
+			
+			                            
+			                            
+			                        </div>
+			
+			                        <!-- ADD TO CART -->
+			                        <div class="product__details__cart__option">
+
+									    <form th:action="@{/shop/products/productdetail/add}" method="post">
+									
+									        <div class="quantity">
+									            <div class="pro-qty">
+									                <input type="number"
+									                       min="1"
+									                       value="1"
+									                       name="quantity"
+									                       class="form-control">
+									            </div>
+									        </div>
+									
+									        <!-- hidden product id -->
+									        <input type="hidden"
+									               name="productId"
+									               th:value="${product.id}">
+									
+									        <button type="submit"
+									                class="primary-btn">
+									            Add to cart
+									        </button>
+									
+									    </form>
+									
+									</div>
+			
+			                        <!-- INFO -->
+			                        <div class="product__details__last__option">
+			                            <ul>
+			                                <li><span>SKU:</span> <span th:text="${product.id}"></span></li>
+			                                <li><span>Category:</span> <span th:text="${product.category.name}"></span></li>
+			                                <li><span>Brand:</span> <span th:text="${product.brand}"></span></li>
+			                            </ul>
+			                        </div>
+			
+			                    </div>
+			                </div>
+			            </div>
+			
+			        </div>
+			    </div>
+           </section>
+           <div class="container">
+                <div class="card shadow-sm mt-4">
+              
+				    <div class="card-body">
+				        <h5 class="card-title mb-3">Viết bình luận</h5>
+				
+				        <form th:action="@{/shop/products/{id}/comment(id=${product.id})}"
+				              method="post"
+				              th:object="${newComment}">
+				
+				            <div class="mb-3">
+				                <textarea th:field="*{content}"
+				                          class="form-control comment-textarea"
+				                          rows="3"
+				                          placeholder="Nhập bình luận của bạn..."
+				                          ></textarea>
+				                <p th:if="${#fields.hasErrors('content')}"
+														th:errorclass="text-danger"
+														th:errors="*{content}">
+								</p>
+				            </div>
+				            
+				
+				            <div class="text-end">
+				                <button type="submit" class="btn btn-primary px-4">
+				                    Gửi bình luận
+				                </button>
+				            </div>
+				        </form>
+				    </div>
+			  
+                </div>
+           </div>
+           
+           <div class="container" th:if="${comments != null and comments.size() > 0}">
+	           <div class="comment-list mt-5">
+				    <h5 class="mb-4">Bình luận</h5>
+				
+				    <div th:each="c : ${comments}" class="comment-item d-flex mb-4">
+				        <!-- Avatar -->
+				        <div class="me-3">
+				            <div class="comment-avatar">
+				                <span>
+				                  <!--    <img th:src="@{${c.user.avatar}}"> -->
+				                </span>
+				            </div>
+				        </div>
+				
+				        <!-- Nội dung -->
+				        <div class="flex-grow-1">
+				            <div class="d-flex justify-content-between">
+				                <strong th:text="${c.user.username}"></strong>
+				                <small class="text-muted"
+				                       th:text="${#temporals.format(c.createdAt, 'dd/MM/yyyy HH:mm:ss')}">
+				                </small>
+				            </div>
+				
+				            <p class="mt-2 mb-0" th:text="${c.content}"></p>
+				        </div>
+				    </div>
+	           </div>
+           </div>
+           <section class="related spad">
+			    <div class="container">
+			
+			        <div class="row">
+			            <div class="col-lg-12">
+			                <h3 class="related-title">Related Product</h3>
+			            </div>
+			        </div>
+			         
+			        <div class="row">
+			
+			            <div class="col-lg-3 col-md-6 col-sm-6"
+			                 th:each="p : ${productRelated}">
+			
+			                <div class="product__item">
+			
+			                    
+			                    <div class="product__item__pic set-bg" th:onclick="|window.location.href='@{/shop/products/{id}(id=${p.id})}'|"
+			                         th:attr="data-setbg=@{/UploadFiles/{img}(img=${p.avatar})}">
+			
+			                        <ul class="product__hover">
+			                            <li>
+			                                <a th:href="@{/wishlist/add/{id}(id=${p.id})}">
+			                                    <img th:src="@{/customer/assets/img/icon/heart.png}" alt="">
+			                                </a>
+			                            </li>
+			                            <li>
+			                                <a th:href="@{/compare/add/{id}(id=${p.id})}">
+			                                    <img th:src="@{/customer/assets/img/icon/compare.png}" alt="">
+			                                    <span>Compare</span>
+			                                </a>
+			                            </li>
+			                            <li>
+			                                <a th:href="@{/product/{id}(id=${p.id})}">
+			                                    <img th:src="@{/customer/assets/img/icon/search.png}" alt="">
+			                                </a>
+			                            </li>
+			                        </ul>
+			                    </div>
+			
+			                    
+			                    <div class="product__item__text">
+			                        <h6 th:onclick="|window.location.href='@{/shop/products/{id}(id=${p.id})}'|" th:text="${p.name}">Product name </h6>
+			
+			                        <form th:if="${#authorization.expression('isAuthenticated()')}" 
+				                                      th:action="@{/related/cart/add/{id}(id=${p.id})}" method="post" class="d-inline">
+				                                    <input name="productId" th:value="${p.id}" type="hidden" >
+												    <button type="submit" class="add-cart btn btn-link p-0">
+												        + Add To Cart
+												    </button>
+                                                </form>
+                                                <span class="symbol" th:if="${#authorization.expression('isAuthenticated()') == false}">
+		                                            <a href="#"><i class='bx bx-heart'></i></a>
+		                                            <button type="button"
+		                                            		th:data-id="${p.id}"
+		                                            		th:data-name="${p.name}"
+		                                            		th:onclick="addToCart(this.dataset.id, 1, this.dataset.name)"
+		                                            		class="add-cart btn btn-link p-0">
+														+ Add To Cart </button>
+                                                </span>
+			
+			                        
+			                        <!--  
+			                        <div class="rating">
+			                            <i class="fa fa-star"
+			                               th:each="i : ${#numbers.sequence(1, p.rating)}"></i>
+			                            <i class="fa fa-star-o"
+			                               th:each="i : ${#numbers.sequence(p.rating+1,5)}"></i>
+			                        </div>
+			                        -->
+			                        
+			                        <h5>
+			                            <span th:text="${#numbers.formatDecimal(p.price,0,'COMMA',0,'POINT')}"></span> ₫
+			                        </h5>
+			
+			                        
+			
+			                    </div>
+			                </div>
+			            </div>
+			            
+			        </div>
+			        
+			    </div>
+          </section>
+           
+            
+           
+           <!-- footer stater -->
+           <div th:replace="~{customer/layout/footer :: footer}"></div>
+           <!-- footer end -->
+           <!-- js -->
+           <div th:replace="~{customer/layout/js :: js}"></div>
+           <script type="text/javascript">
+		           document.addEventListener("DOMContentLoaded", function () {
+					    const alertBox = document.querySelector(".toast-success");
+					    if (!alertBox) return;
+		
+					    setTimeout(() => {
+					        alertBox.style.transition = "all 0.5s ease";
+					        alertBox.style.transform = "translateX(120%)";
+					        alertBox.style.opacity = "0";
+		
+					        setTimeout(() => {
+					            alertBox.remove();
+					        }, 500);
+					    }, 4000);
+					});
+		           
+		           function addToCart(productId, quantity, name) {
+
+		        	    fetch('/cart/add?productId=' + productId + '&addQuantity=' + quantity + '&name=' + encodeURIComponent(name), {
+		        	        method: 'POST'
+		        	    })
+		        	    .then(res => res.json())
+		        	    .then(data => {
+		        	        if (data.success) {
+
+		        	            // update cart number
+		        	            document.getElementById("totalProducts").innerText = data.totalProducts;
+
+		        	            // ==== TẠO TOAST ====
+		        	            showToast("Thêm vào giỏ hàng thành công!");
+
+		        	        }
+		        	    });
+		        	}
+		           function showToast(message) {
+		        	    const toast = document.createElement("div");
+		        	    toast.className = "toast-success";
+		        	    toast.innerHTML = `
+		        	        <i class="fa fa-check-circle me-2"></i> ${message}
+		        	    `;
+
+		        	    document.body.appendChild(toast);
+
+		        	    // animation vào
+		        	    setTimeout(() => {
+		        	        toast.classList.add("show");
+		        	    }, 100);
+
+		        	    // Ẩn sau 4s
+		        	    setTimeout(() => {
+		        	        toast.classList.remove("show");
+		        	        toast.classList.add("hide");
+
+		        	        setTimeout(() => {
+		        	            toast.remove();
+		        	        }, 500);
+		        	    }, 4000);
+		        	}
+           </script>
+	</body>
+</html>

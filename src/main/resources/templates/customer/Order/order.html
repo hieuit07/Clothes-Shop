@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Đơn hàng của tôi | Shop Online</title>
+
+    <!-- SEO -->
+    <meta name="description" content="Danh sách các đơn hàng bạn đã mua tại Shop Online">
+    <meta name="keywords" content="đơn hàng, lịch sử mua hàng, shop online, ecommerce">
+    <meta name="author" content="Shop Online">
+
+    <!-- Bootstrap & FontAwesome -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Animate -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <th:block th:insert="~{customer/layout/css :: css}"></th:block>
+
+    <style>
+        .order-card {
+		    transition: 0.3s ease;
+		    border-radius: 12px;
+		}
+		
+		.order-card:hover {
+		    transform: translateY(-5px);
+		    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+		}
+
+    </style>
+</head>
+<body>
+           <!-- Page Preloder -->
+	       
+           <div id="preloder">
+               <div class="loader"></div>
+           </div>
+           
+           <!-- Header Section Begin -->
+           <div th:replace="~{customer/layout/header :: header}"></div>
+           <!-- Header Section End -->
+			<section class="container my-5">
+			    <h2 class="mb-4 text-center">Lịch sử đơn hàng</h2>
+			    
+			    <div class="row g-4">
+			
+			        <div class="col-12" th:each="saleorder : ${saleorders}">
+			            <div class="card shadow-sm border-0 order-card">
+			                <div class="card-body">
+			
+			                    <div class="d-flex justify-content-between align-items-center mb-2">
+			                        <div>
+			                            <h5 class="mb-0">
+			                                Mã đơn: <span th:text="${saleorder.code}">#1001</span>
+			                            </h5>
+			                            <small class="text-muted">
+			                                Ngày đặt: 
+			                                <span th:text="${#temporals.format(saleorder.createDate,'dd/MM/yyyy HH:mm')}"></span>
+			                            </small>
+			                        </div>
+			
+			                        <span class="badge bg-success"
+			                              th:text="${saleorder.orderstatus.name}">SUCCESS</span>
+			                    </div>
+			
+			                    <hr>
+			
+			                    <div class="row align-items-center">
+			                        <div class="col-md-8">
+			                            <p class="mb-1">
+			                                <strong>Tổng tiền:</strong>
+			                                <span class="text-danger"
+			                                      th:text="${#numbers.formatDecimal(saleorder.total,0,'COMMA',0,'POINT')} + ' ₫'">
+			                                </span>
+			                            </p>
+			                            <p class="mb-1">
+			                                <strong>Địa chỉ:</strong>
+			                                <span th:text="${saleorder.customerAddress}"></span>
+			                            </p>
+			                        </div>
+			
+			                        <div class="col-md-4 text-end">
+			                            <a th:href="@{/order/detail/{id}(id=${saleorder.id})}"
+			                               class="btn btn-outline-primary btn-sm">
+			                                Xem chi tiết
+			                            </a>
+			                        </div>
+			                    </div>
+			
+			                </div>
+			            </div>
+			        </div>
+			
+			    </div>
+			</section>
+
+
+           <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+     <!-- footer stater -->
+           <div th:replace="~{customer/layout/footer :: footer}"></div>
+           <!-- footer end -->
+           <!-- js -->
+           <div th:replace="~{customer/layout/js :: js}"></div>
+</body>
+</html>
